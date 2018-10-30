@@ -1,5 +1,3 @@
-## WebVR notes
-
 Supports Cardboard, Daydream, GearVR, Oculus Rift/Go, HTC Vive, PlaystationVR, Windows MR headsets
 
 For Windows/OSX, use Firefox. For Android, use Chrome.
