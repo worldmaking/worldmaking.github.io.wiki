@@ -1,0 +1,778 @@
+JavaScript is a lightweight programming language that is perhaps the most widely-used programming language today. It became known as a scripting language for web pages, and is now the de facto 'language of the web', having evolved from lightweight scripting roots to a full-fledged application language with powerful capabilities. But it is also widely used as an embedded language for server runtimes and desktop applications. 
+
+It now is a language of growing importance at the intersection of media/culture technology. Processing, a tool taught in many media arts and design programmes, has been rewritten for Javascript as `p5.js`. Javascript is embedded in Max/MSP (and with Max 8, this will include Node.js).
+
+Note: Despite having "Java" in the name, JS has **nothing** to do with the Java language. 
+
+## Why JS?
+
+- Arguably the most widely-used programming language today.
+- It is multi-paradigm, supporting imperative, functional, declarative, object-oriented etc. styles.
+- It has become the de facto 'language of the web'. JS *looks* like an imperative, procedural language, however it also supports functional programming features such as first-class functions. It has been described as Lisp in C's clothing.
+- Although it is a dynamic language, modern implementations can achieve remarkably high performance through implicit Just-In-Time (JIT) compilation to machine code.  
+- Multi-platform: A browser-based JS application will run on Windows, OSX, Linux, Android, iOS etc, without having to rewrite or rebuild anything. Sharing is as simple as a URL. 
+- The JS community is vast, and the available libraries, modules, frameworks, extensions, etc. are correspondingly huge (over half a million!)
+- Web-based apps can easily connect with vast audiences and connect to social and other media networks, to explore collaborative interfaces, to interact with the increasing number of devices supporting HTTP and WebSocket APIs, etc.
+- Stackoverflow's founder famously said (and it seems to be true): *"Any application that can be written in JavaScript will eventually be written in JavaScript."*
+- Examples:
+	- [Live coding audio (and graphics)](http://gibber.mat.ucsb.edu/)
+	- [Shadertoy](https://www.shadertoy.com/)
+	- [Jellyfish](http://aleksandarrodic.com/p/jellyfish/) and [Fish](http://webglsamples.org/fishtank/fishtank.html) and [Horses](http://empaempa.github.io/GLOW/examples/complicated/) and [Cars](http://alteredqualia.com/three/examples/webgl_cars.html) and [Reaction Diffusion](http://cake23.de/turing-fluid.html)
+	- [World population globe](http://globe.chromeexperiments.com/); the globe itself is [open source](http://www.chromeexperiments.com/globe)
+
+## Tools
+
+All you need to play with JS is:
+
+### A good modern web browser
+
+Of all the browser options, Chrome and Firefox are usually at the forefront of developing web technology, such as having support for things like audio signal processing, 3D graphics, VR. 
+
+[Here's Firefox](https://www.mozilla.org/en-US/firefox/new/); made by the not-for-profit Mozilla Foundation. 
+
+[Here's Chrome](https://www.google.ca/chrome), and here's the near-identical open-source alternative, [Chromium](https://www.chromium.org/getting-involved/download-chromium), both made by Google.
+
+Learn how to open the browser's developer tools console, where JavaScript errors will be posted, where new javascript statements can be immediately written and evaluated, where the HTML DOM can be inspected, etc.
+
+### The web browser as a platform
+
+Why code for the browser?
+
+- The same code can run almost everywhere, without needing to rebuild: Windows, OSX, Linux, iOS, Android, and several others. 
+- Through online editors such as Codepen or jsFiddle, you can develop *in* the browser too, sharing through the cloud.
+- These days, the capabilities of browsers have grown immensely, adding things like audio signal processing, MIDI, high-performance 3D graphics, AR and VR, etc. -- there's not a lot you can't do in the browser. 
+
+### Codepen / jsFiddle / etc.
+
+Like having a development environment in the cloud, these websites allow you to quickly code up HTML/CSS/Javascript browser code and see the results immediately. 
+
+[Here's codepen](https://codepen.io/) -- Sign up (for free) to be able to save and share sketches.
+
+## Learning the JS language:
+
+- [Eloquent JavaScript](http://eloquentjavascript.net)
+- [Mozilla JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+
+## What version of JavaScript? 
+
+At the time of writing, it seems that for the most part it is safe to assume the `ES6` version is safe to use. ES6, also known as Ecmascript2015, was a new specification of the JavaScript language that added many valuable new features, making it a significantly more compelling language for general use than it had been before. Originally released in 2015, now [most of these features are supported by most browsers](http://kangax.github.io/compat-table/es6/), as well as server runtimes such as Node.js. 
+
+### Evolving browser standards and new features -- can I use them?
+
+[Can I use feature X?](https://caniuse.com/) [For example, what ES6 features are supported by different browsers?](https://caniuse.com/#search=es6)
+
+## JS cheat sheet
+
+### Strings
+
+Make a string by bounding with matching quote marks (either single or double):
+
+```javascript
+s = 'a string';
+s = "a string";
+
+// Special characters like newlines, tabs, have to be "escaped". Here are the most typical ones:
+s = "a string with a \"quote\" in it, a newline: \n, a tab: \t, two slashes: \\ \/, and the character code for A: \u0041 ";
+```
+
+Strings defined in back-tick quotes are different; these are called **template strings**, because they can embed bits of javascript code to define their content (this is called "string interpolation"). They can also embed formatting like newlines and tabs. 
+
+```javascript
+lang = "javascript";
+// produces: this is a template string in javascript
+s = `this is a template string in ${lang}`;
+```
+
+Strings are immutable but can be concatenated with ```+``` and manipulated through methods.
+
+```javascript
+s = "hello " + "world"; // see also String.concat(...), 
+"seven".length === 5; 
+s = "a".repeat(5) === "aaaaa"; // see also padEnd()/padStart(), 
+'cat'.toUpperCase() === 'CAT';  // also toLowerCase()
+
+// substrings:
+"hello".slice(1, 3) === "el"  
+"hello".slice(-3, -1) === "ll" // i.e. counting back from the end
+"hello".charAt(4) === "o"; // remember, count from 0, 1, 2, 3, 4.
+// why "char"? a character is a string of length 1. 
+"  zzz  ".trim() === "zzz";	// also trimStart(), trimEnd()
+
+// searching:
+"hello".indexOf(s, i) /// returns the first index of s, starting at position i. If not found, it returns -1. See also lastIndexOf(), which searches backwards
+"hello".endsWith("lo") === true; // also .startsWith()
+"hello".includes("hell") === true;
+// for more complex searching, see RegExp methods like match(), search(), replace()
+
+// string to array:
+"hello".split("") // returns ["h", "e", "l", "l", "o"]
+"bananas".split("a") // returns ["b", "n", "n", "s"]
+"bananas".split("a", 2) // returns ["b", "n"]
+```
+
+[More string methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)
+
+### Numbers
+
+There is no integer type, all numbers are floats. ```10``` is the same as ```10.0``` is the same as ```1e1```. 
+
+```javascript
+// working with whole numbers:
+Math.floor(0.5) // 0.0
+Math.ceil(0.5)  // 1.0
+Number.isInteger(Math.ceil(x)) === true;
+
+// strange numbers:
+1/0 === Infinity
+Number.isFinite(1/0) === false;
+x = Math.sqrt(-1) // returns NaN, which means "Not a Number"
+Number.isNaN(x) === true; // this is the safest way to test for NaN
+
+// string <-> number
+Number.parseFloat("27") === 27  // returns NaN on failure to parse the string into a number
+Number.parseInt("5", 10) === Number.parseInt("0101", 2) === 5 // the 2nd argument is the base; base 2 means binary. returns NaN on failure to parse.
+Math.PI.toString() === "3.141592653589793"
+Math.PI.toFixed(2) === "3.14"
+Math.PI.toPrecision(2) === "3.1"
+Math.PI.toExponential(2) === "3.14e+0"
+```
+
+### Booleans & truthiness
+
+```true``` and ```false``` are the only boolean values, but in most cases JavaScript uses a more permissive sense of truthiness/falsyness, because of automatic type coercion.
+
+**falsy** values are ```false, null, undefined, '', 0, NaN```; all other values are **truthy**. An ```if``` condition will test for truthiness, not truth. The ```!``` unary operator uses truthiness (not truth), and the boolean operators ```&&, ||``` also use truthiness. 
+
+To explicitly use truth (not truthiness), use the ```===``` comparators.
+
+
+### Control flow
+
+The common forms:
+
+```javascript
+if (<cond>) {
+	// "then" clause
+} else if (<cond2>) {
+	// alternate then
+} else {
+	// all other cases
+}
+
+for (<init>; <cond>; <increment>) {
+	// body
+}
+
+// note: the order is unpredictable.
+for (<name> in <obj>) {
+	// body
+}
+
+while (<expr>) {
+	// until expr is falsy
+}
+```
+
+### Objects
+
+An object maps keys (strings, including '') to values (anything at all except ```undefined```). A key only appears once. Objects collect & organize data. Keys can be added, modified and removed.
+
+```javascript
+var emptyobj = {};
+var binarytree = {
+	"left": {		// note: quotes around keys are optional
+		"left": 10,	// so long as key name is valid syntax
+		"right": 20	// for a JavaScript variable name
+	},
+	"right": {
+		"left": 5,
+		"right": 13
+	}
+}
+
+// indexing objects:
+binarytree["left"]["left"]; 	// 10
+binarytree.left.left; 	// 10
+binarytree.middle;		// undefined
+binarytree.middle || 7;	// 7
+binarytree.middle.middle;	// throw TypeError
+
+// Warning: indexing will also check methods and prototypes:
+binarytree.toString;	// returns a function
+
+// adding & removing keys:
+emptyobj.x = 10;
+emptyobj.x;	// 10
+delete emptyobj.x;
+emptyobj.x;	// undefined
+
+// objects are passed by reference (i.e. they are not copied):
+z = binarytree.left;
+z.right = 999;
+binarytree.left.right;	// 999
+```
+
+### Arrays
+
+JavaScript arrays are objects, with a few special features, and are intended to be indexed by numeric keys. Like objects, array values need not be the same type. Values can be of any type, and arrays can grow and shrink in size (very different to C/C++ arrays).
+
+```javascript
+var emptyarray = [];
+var myarray = [
+	"zero", "one", "two", "three", "four"
+];
+emptyarray[1]; 		// undefined
+myarray["1"]; 		// "one"
+myarray[1]; 		// "one"
+emptyarray.length;	// 0
+myarray.length;		// 5
+
+for (var i=0; i < myarray.length; i++) {
+	console.log(i, myarray[i]);
+}
+
+// grow:
+myarray[myarray.length] = "five";
+myarray.push("six"); 	// myarray is now: 
+// ["zero", "one", "two", "three", "four", "five", "six"]
+myarray.length;		// 7
+
+// shrink:
+myarray.pop();	// returns "six", myarray is now:
+// ["zero", "one", "two", "three", "four", "five"
+myarray.length = 3;
+// myarray is now ["zero", "one", "two"]
+
+// .length is not necessarily to be trusted:
+emptyarray[1000] = 1;	
+emptyarray.length;	// 1001
+```
+
+Because arrays are really objects, we can add non-numeric properties and methods to individual arrays. 
+
+Don't use ```delete``` on arrays; it will leave ```undefined``` holes in them. Instead use ```.splice(index, elements_to_remove, elements_to_add)```:
+
+```javascript
+["a", "p", "q", "c"].splice(1, 2, "b");	// ["a", "b", "c"]
+```
+
+Some common methods of arrays:
+
+```array.concat(items...)``` will create a new array (a shallow copy) and push items onto the end. ```array.slice(start, end)``` will create a shallow copy from a sub-section of the array. Do not confuse ```slice``` with ```splice```.
+
+```array.join(separator)``` will turn the array into a string.
+
+```array.shift()``` removes and returns the first element, ```array.pop()``` removes and returns the last element. ```array.unshift(item)``` prepends to the start of the array, ```array.push(item)``` appends to the end. 
+
+```array.sort(comparefunc)```. The default comparefunc is alphabetic, so it will sort numbers incorrectly. Provide your own comparefunc, which takes two arguments and returns negative if the first item is lower, positive if the second item is lower, and zero if they are equal. E.g.:
+
+```javascript
+// sort numbers properly:
+array.sort(function(a, b) { return a - b; });
+```
+
+Multidimensional arrays are just arrays whose values are arrays. E.g. to create a 3x3 array of zeroes:
+
+```javascript
+var z = [
+	[0, 0, 0],
+	[0, 0, 0],
+	[0, 0, 0]
+];
+// or
+var z = [];
+for (var r=0; r<3; r++) {
+	z[r] = [];
+	for (var c=0; c<3; c++) {
+		z[r][c] = 0;
+	}
+}
+```
+
+Note, since arrays *are* objects, testing for an array needs a different method:
+
+```javascript
+arr = [1, 2, 3];
+typeof arr; // "object"
+Array.isArray(arr); // true
+```
+
+### Functions
+
+- Functions are *first-class* objects
+- Functions provide scope
+
+Functions are objects; they can have properties. Functions also store their context. As objects, they can be stored in variables, objects, arrays etc, and passed around as arguments & return values of other functions. For example, passing a function as an argument is commonly done when specifying callbacks. 
+
+If a function is a property of another object, it is called a **method**. Functions themselves can also have methods.
+
+```javascript
+<name> = function <optional name>(<argument list>) {
+	<body>
+}
+
+add = function(a, b) {
+	return a + b;
+}
+```
+
+A function can be invoked with more or less values than specified in its definition. Extra arguments are ignored, missing arguments are ```undefined```. When invoked, functions also receive hidden variables ```this``` and ```arguments```.  
+
+```arguments``` is an array-like object of all the arguments passed to the function, including excess arguments. It is not really an array, and only has the .length property and support for ```[]``` indexing. It is there to allow functions with variable numbers of arguments:
+
+```javascript
+sum = function() {
+	var i, sum = 0;
+	for (i=0; i<arguments.length; i++) {
+		sum += arguments[i];
+	}
+	return sum;
+}
+```
+
+### Variable scope
+
+Javascript has three ways to declare a variable (```const, let, & var```). Rule of thumb: **Use `const` whwere possible, and `let` otherwise. Never use `var`.**
+
+A `const` cannot be re-assigned to a new value; this can make understanding/debugging code easier. A `let` or `const` exists only within the {curly bracket} block scope it is defined in, which is usually what you want; a `var` exists everywhere within the function it is defined in, which is just weird. 
+
+What does block scope mean? Within any {block}, code can read and modify variables within its block, as well as any defined above it in outer blocks. Even nested inner functions can access and modify variables defined their outer function block scope -- even if the inner function has a longer lifetime (by being returned).
+
+
+### classes
+
+Javascript ES6 provides a standardized way to work with classes. A **class** is a kind of template from which many **instances** can be constructed; all instances share the same implementation, but have their own unique identity and data. An instance is also an object, so it can have properties inside (these are sometimes called fields or data members). A class can have functions defined inside it, which are known as "methods", which can be called by instances. The unique identity of an instance is referred to via `this` in the method bodies. A special method name of `constructor` defines how an instance is created:
+
+```javascript
+
+class Agent {
+
+	// `constructor` defines what happens whenever `let a = new Agent(x, y)` is called
+	constructor(x, y) {
+		// store data members under the instance by assinging to `this`:
+		this.x = x;
+		this.y = y;
+		this.radius = Math.random();
+	}
+
+	// other methods can be called on instances, e.g. a.move()
+	move() {
+		this.x += 1;
+	}
+
+};
+
+let a = new Agent(10, 10);
+let b = new Agent(20, 20);
+a.move();
+b.move();
+```
+
+Getters & setters are special methods that can be used like instance properties. Static methods are special methods that belong to the class, rather than to the instance:
+
+```javascript
+class Rect {
+	constructor(w, h) {
+		this.width = w;
+		this.height = h;
+	}
+
+	// define methods to implement special behaviours for property access:
+	get area() { return this.width * this.height; }
+	set area(n) { this.width = n / this.height; }
+
+	// define a function within a class; it is not an instance method, but can be used by other methods
+	static whatIsThis() {
+		return "a rectangle";
+	}
+}
+
+let r = new Rect(10, 10);
+console.log(r.area); // 100
+r.area = 20;
+console.log(r.width); // 2
+// note that static method is called from the class, not from the instances:
+console.log(Rect.whatIsThis()) // "a rectangle"
+```
+
+By the way, `get` and `set` can also be applied to plain objects too, not just classes/instances.
+
+Classes can extend ("sub-class") another class; inheriting the methods of the parent. Be sure to call `super(...)` in the `constructor`. 
+
+```javascript
+class Animal { 
+  constructor(name) {
+    this.name = name;
+  }
+  speak() { console.log("zzz"); }
+  isAnimal() { return true; }
+};
+
+class Dog extends Animal {
+	constructor(name) {
+		super(name);	// run the Animal constructor
+	}
+
+	speak() { 
+		console.log("woof"); 
+		super.speak(); // call a super-class method
+	}
+}
+
+let a = new Dog();
+console.log(a.isAnimal());  // true
+a.speak(); // "woof", "zzz"
+```
+
+Classes can also inherit from functions (simply, the function becomes the `super` constructor of the new class). This is good because lots of older pre-ES6 code uses function-based classes. 
+
+More weird stuff:
+
+```javascript
+
+function nameGenerator() {
+	return "zap";
+}
+
+class Foo {
+
+	// i.e., the same way we can generate property names in regular objects
+	[ nameGenerator() ] () {
+		console.log("this is a method whose name was generated programmatically!");
+	}
+}
+
+let f = new Foo();
+foo.zap(); // this is a method whose name was generated programmatically!
+```
+
+### Exceptions
+
+Throw exceptions with ```throw <exception-object>;```, and catch with the ```try...catch``` control flow. A throw will immediately exit the current flow. The exception-object can be anything, but typically an object with ```.name``` and ```.message``` properties for the ```catch``` to deal with:
+
+```javascript
+try {
+	throw { name: "MyError", message: "It all went horribly wrong" };
+} catch (e) {
+	console.log("error " + e.name + ": " + e.message);
+}
+```
+
+### Dynamic evaluation
+
+```eval()``` takes a string, parses it as JavaScript, and runs it. ```setTimeout``` and ```setInterval``` can also take string arguments and use eval. ```new Function``` similarly compiles arbitrary code. This capability is extremely powerful, but very very dangerous and difficult to debug.
+
+### JSON
+
+JSON (Javascript object notation) is a widely-used text format for storing and streaming data, and is a sub-set of the notation used to declare objects in Javascript. However, it is less permissive, for example object key names must be quoted:
+
+```javascript
+{ "one": 1 }
+```
+
+Most JS environments now provide ```JSON.parse()``` and ```JSON.stringify()``` wich convert between JSON strings and Javascript objects, and vice versa.
+
+### The weird ```this```
+
+What ```this``` refers to depends on how the function was invoked:
+- as a method: ```this``` refers to the object invoking its method.
+- as a constructor (using ```new```): ```this``` refers to the new object being created.
+- via function```.apply()```: ```this``` is the first argument of apply (the second argument is a list of arguments passed to the function)
+- via function```.call()```: ```this``` is the first argument of call (the remaining arguments are passed to the function)
+- as a function: ```this``` refers to the global object. **This is a major cause of bugs!** In particular, calling a constructor without using ```new``` is a common mistake that leads to a terrible mess.
+	
+Functions can be defined anywhere an expression can appear, even inside other functions (in which case they can access private variables of the outer function). However, because of the way ```this``` is defined, inner functions do not inherit ```this``` from the outer function. The usual workaround is as follows:
+
+```
+myobj.outer = function() {
+	let that = this;	// make a local reference
+	let inner = function() {
+		// can't use "this" here, as it would refer to the global object
+		that.value = that.value + that.value;
+	}
+	
+	inner();
+}
+```
+
+If you can understand this, then you have mastered one half of JavaScript's complexity. 
+
+
+
+### Regular Expressions
+
+A *regular expression* specifies the syntax of a simple (type-3) language. They are used to search and replace information from strings. RegExps are usually fast, but are difficult to write (and read!), which means they are common sources of bugs.
+
+A *pattern* is a template for text that may have fixed and optional or variable components. Patterns either match a strong, or they don't. A *capture* within a pattern identifies the part of the pattern that we want to return. 
+
+Regular expressions are denoted with ```/``` delimiters:
+
+```javascript
+var r = /pattern/;
+```
+
+- anchors:
+	- ```^``` at the start anchors the pattern at the beginning of the string. Without it, the pattern can skip characters until it finds a matching start point.
+	- ```$``` at the end anchors the pattern at the end of the string
+- character classes:
+	- ```.``` matches any character
+	- ```[...]``` describes a set, range or both of characters. E.g. [A-Za-z] matches all alphabetic characters.
+	- ```[^...]``` as above, but negative: matches any character not in the set described by ...
+	- ```\...``` is an escape: it is used to match literals such as /, \, ^, $, +, -, *, |, ?, ., {, }, [, ], (, ),  etc. that would otherwise be interpreted as regular expression syntax
+	- ```\d``` matches any digit, i.e. the same as ```[0-9]```
+	- ```\n``` matches a newline, ```\t``` matches tab, ```\u0041``` matches "A", etc.
+	- ```\s``` matches most whitespace characters
+	- ```\w``` matches alphabetic and numeric characters
+	- ```\1``` matches whatever was captured in group 1, etc.
+	- any other characters are literals -- the same character must appear in sequence in the input
+- modifiers:
+	- ```?``` as a suffix means the preceding pattern is optional
+	- ```*``` as a suffix matches the preceding pattern zero or more times
+	- ```+``` as a suffix matches the preceding pattern one or more times
+	- ```{3}``` as a suffix matches the preceding pattern a specific number of times, in this case 3 times.
+	- ```{0,3}``` as a suffix matches the preceding pattern a specific number of times, in this case 0, 1, 2, or 3 times.
+	- ```a|b``` the vertical bar | means either a or b will match
+- captures & groups:
+	- ```(...)``` means the pattern in ... should be captured.
+	- ```(?:...)``` means the pattern in ... is a non-capturing group. It is useful for applying prefix/suffix modifiers to a group without capturing them. 
+- flags (placed after the final ```/```):
+	- i: ignore case throughout, i.e. ```e``` matches both e and E.
+	- m: multi-line, ^ and $ can match line-end characters
+	- g: global, can match multiple times  
+
+Use ```regex.exec(string)``` to apply the pattern to a string; it will return an array of captures. 
+
+Use ```regex.test(string)``` to simply test for matches; it will return true or false.
+
+```string.match(regexp)``` applies a regular expression to a string. If the g flag is given, it produces an array of all the matches (instead of an array of captures). Otherwise it is the same as ```regex.exec```.
+
+```string.replace(s, v)``` replaces all instances of s with v. s can be a regular expression. If s is a string, it only replaces once. v can be a string or a function; if it is a function, it is called for each match and the result used as the replacement. If it is a string, the "$" character has special meaning:
+- ```$&``` the matched text
+- ```$1``` capture group 1
+- ```$$``` the "$" character
+
+```string.search(regex)```: like ```string.indexOf```. 
+
+----
+
+## The bad parts
+
+
+Some of the older features of JS still exist, for backward compatibility, but are highly discouraged. Others simply can't be avoided, but should be borne in mind, as they can be the cause of bugs.
+
+
+
+**True and false are approximate. Use `===` not `==`, `!==` not `!=` etc.**
+
+JS has "truthy" and "falsy" values. Falsy values include the number `0`, the string `""`, the values `null` and `undefined` and `NaN`, as well as the value `false`. Everything else is truthy. 
+
+Also, the string `"7"` is equal to the number `7` in JS's approximate sense, so `(7 == "7")` returns true, whereas it is false in the strict equality test of `(7 === "7")`. 
+
+**Types are weird**
+
+JavaScript primitive types are: number, string, true, false, null, undefined, and object. The object type includes Function, Array, RegExp, user-defined classes, etc. The weirdness is that `typeof x` might return "object" for things like an array. To detect if an object is an array, use `Array.isArray(x)`.  
+
+**Floating point numbers are weird**
+
+All kinds of unexpected fun can happen from the fact that floats cannot accurately represent many numbers. This isn't a JS problem as much an IEEE problem, and affects most programming languages used today.
+
+But it can be surprising, e.g. ```0.1 + 0.2 === 0.3``` returns false. (To test things like this, consider looking for small differences, e.g. ```Math.abs(0.1 + 0.2 - 0.3) < 0.0001```. Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER  return the smallest and largest whole numbers that can be represented. Number.MIN_VALUE, Number.MAX_VALUE is the smallest and largest float numbers that can be represented. 
+
+Also because of IEEE, ```NaN !== NaN```, which is really weird.
+
+
+## Browser APIs: Canvas
+
+[MDN tutorial here](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial)
+
+```
+// getting elements
+let element = document.getElementById('name');
+
+// adding elements
+canvas = document.createElement("canvas");
+canvas.width = 100;
+canvas.style.cursor = 'crosshair';
+element.appendChild(canvas);
+
+// add a click handler:
+element.addEventListener('click', function() {...}, false);
+// for example:
+canvas.addEventListener('pointermove', function(event) {
+	let x = e.clientX;
+	let y = e.clientY;
+	// store or do something with x, y...
+}, false);
+
+// call a function repeatedly (for animation):
+function update() {
+	//...
+	window.requestAnimationFrame(update);
+}
+```
+
+## For vectors, matrices, quanterions
+
+[glMatrix](http://glmatrix.net) is one of the most widely-used. You can embed this in a web page from `https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.7.1/gl-matrix-min.js`. 
+
+Cheatsheet:
+
+### vec2 for 2D points and vectors
+
+```javascript
+// create
+v1 = vec2.create(); // [0, 0]
+v2 = vec2.fromValues(x, y); // [x, y]
+v3 = vec2.clone(v1); // [ v1[0], v1[1] ]
+
+// most operations have an "out" argument first
+v3 = vec2.create();
+vec2.add(v3, v1, v2); // v3 = v1 + v2
+// or simply:
+v3 = vec2.add(vec2.create(), v1, v2);
+vec2.sub(out, a, b); // out = a - b
+vec2.mul(out, a, b);
+vec2.div(out, a, b);
+vec2.scale(out, a, n); // out[0] = n * a[0]; out[1] = n * a[1]
+vec2.negate(out, a); // out[0] = -a[0]; out[1] = -a[1]
+
+vec2.set(out, x, y); // out[0] = x; out[1] = y
+vec2.copy(out, a); // out[0] = a[0]; out[1] = a[1]
+
+// whether two vectors are approximately equal
+let b = vec2.equals(a, b); 
+
+// length of vector:
+let d = vec2.length(a);
+// distance between two points
+let d = vec2.distance(a, b); 
+// returns dot project of two vectors
+// (related to the similarity of direction and angle between)
+let d = vec2.dot(a, b);
+// cross product; gives orthogonal vector with length = area of parallelogram of a & b
+// note that "out" here is a vec3!
+vec2.cross(out, a, b);
+
+// set "out" to rotation of "a" by "angle" around "origin":
+vec2.rotate(out, a, origin, angle);
+// matrix transformation. 
+// mat2 can encode scale & rotation; mat2d and mat3 can also encode translation
+vec2.transformMat2(out, a, m2);
+vec2.transformMat2d(out, a, m2d); 
+vec2.transformMat3(out, a, m3); 
+
+// make vector length equal 1, no change of direction
+vec2.normalize(out, a);
+// linear interpolation, a mix or blend along line between a (when t=0) and b (when t=1)
+vec2.lerp(out, a, b, t); 
+// place "out" at a random point on a circle of radius "r"
+vec2.random(out, r)
+```
+
+### mat2 / mat2d / mat3 for 2D transformations
+
+mat2 is a 2x2 matrix, which can represent 2D scale & rotation
+mat2d is a 3x2 matrix, which can also represent translation
+(mat3 is a 3x3 matrix that can also represent translation)
+
+The APIs are very similar:
+
+```javascript
+// mat2 data layout is:
+// [a, c
+//  b, d]
+
+// mat2d data layout is:
+// [a, c, tx
+//  b, d, ty]
+
+let m1 = mat2.create(); // creates an identity matrix [1, 0, 0, 1]
+let m1 = mat2.fromValues(a, b, c, d);
+let m2 = mat2.clone(m1);
+mat2.copy(m2, m1); 
+
+let m1 = mat2d.create(); // creates an identity matrix [1, 0, 0, 1, 0, 0]
+let m1 = mat2d.fromValues(a, b, c, d, tx, ty);
+let m2 = mat2d.clone(m1);
+mat2d.copy(m2, m1); 
+
+// set "out" a rotation matrix of rotation by "rad" radians
+mat2.fromRotation(out, rad);
+// set "out" a scaling matrix of scaling by vec2 "s"
+mat2.fromScaling(out, s);
+
+// set "out" a rotation matrix of rotation by "rad" radians
+mat2d.fromRotation(out, rad);
+// set "out" a scaling matrix of scaling by vec2 "s"
+mat2d.fromScaling(out, s);
+// set "out" a translation matrix by translation of vec2 "v"
+mat2d.fromTranslation(out, v);
+
+
+// multiply two mat2d's. Effectively transforms b by a. 
+mat2.mul(out, a, b); 
+
+// multiply two mat2d's. Effectively transforms b by a. 
+mat2d.mul(out, a, b); 
+
+// set "out" to inverse transformation of "m"
+mat2.invert(out, m);
+mat2.identity(out); // reset to identity matrix [1, 0, 0, 1]
+mat2.set(a, b, c, d);
+
+// set "out" to inverse transformation of "m"
+mat2d.invert(out, m);
+mat2d.identity(out); // reset to identity matrix [1, 0, 0, 1, 0, 0]
+mat2d.set(a, b, c, d, tx, ty);
+
+// further transform existing matrix:
+// (equivalent to creating transformation & multiplying)
+mat2.rotate(out, m, rad);
+mat2.scale(out, m, s);
+
+// further transform existing matrix:
+// (equivalent to creating transformation & multiplying)
+mat2d.rotate(out, m, rad);
+mat2d.scale(out, m, s);
+mat2d.translate(out, m, v);
+```
+
+### Converting between local & global coordinate frames:
+
+```javascript
+// create a local-to-global (agent-to-world) transform
+// by combining the global components of an "agent"
+// the order to combine them is important! Translate, Rotate, then Scale
+let m2world = mat2d.create();
+mat2d.fromTranslation(m2world, agent.world_position);
+mat2d.rotate(m2world, m2world, agent.world_orientation);
+mat2d.scale(m2world, m2world, agent.world_scale);
+
+// this would be the inverse transform, 
+// which turns global world-space vectors into agent-local space:
+let m2local = mat2d.invert(mat2d.create(), m2world);
+
+// e.g. convert a world-location "target" into agent-relative space:
+let relTarget = vec2.transformMat2d(vec2.create(), target, m2local);
+
+// e.g. convert a local-space direction vector into world-space:
+// (notice we use transformMat2, not transformMat2d, 
+// since we don't want the vector to include translation effects)
+let worldVel = vec2.transformMat2(vec2.create(), localVel, m2world); 
+```
+
+### Combining with Canvas 2D
+
+Instead of ctx.translate, ctx.rotate, etc. we can use ctx.transform():
+
+```javascript
+// change context to agent's coordinate frame
+// notice we use the local-to-world matrix here;
+// this means drawing commands in local space have their effects in global space
+ctx.save()
+ctx.transform(m2world[0], m2world[1], m2world[2], m2world[3], m2world[4], m2world[5])
+// draw here in agent-local space, where the origin [0,0] is at the agent's centre
+// ...
+// go back to the coordinate system saved in the last ctx.save():
+ctx.restore() 
+```
