@@ -13,11 +13,13 @@ WebGL supports hardware-accelerated (i.e. GPU-based) 3D graphics in the browser,
 
 [Here's a minimal sample](https://codepen.io/grrrwaaa/pen/bmmGjL)
 
-WebGL itself is somewhat low-level, and often fiddly to use (and hard to debug); for this reason many projects use higher-level "wrapper" libraries such as Three.js, ReactVR, A-Frame etc. 
+WebGL itself is somewhat low-level, and often fiddly to use (and hard to debug); for this reason many projects use higher-level "wrapper" libraries such as Three.js, Bablyon.js, ReactVR, A-Frame etc. 
 
 ### [Three.js](https://threejs.org/)
 
-Probably the widest-used library for working with WebGL/WebGL2. Whereas the WebGL (and OpenGL) APIs are relatively low-level and state-based, Three.js offers a more mid-level object-based interface, including a "scene-graph".
+Probably the widest-used library for working with WebGL. Whereas the WebGL (and OpenGL) APIs are relatively low-level and state-based, Three.js offers a more mid-level object-based interface, including a "scene-graph".
+
+**Note: WebGL2 support is still "in progress" and quite a few features don't seem to be active yet (late 2018).**
 
 - [Documentation](https://threejs.org/docs/index.html#manual/en/introduction/Creating-a-scene)
 - [Amazing collection of examples](https://threejs.org/examples/)
