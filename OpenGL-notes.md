@@ -1,0 +1,2 @@
+- [Learn OpenGL](https://learnopengl.com/)
+- [The Danger Zone](https://mynameismjp.wordpress.com)
