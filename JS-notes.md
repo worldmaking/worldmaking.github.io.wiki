@@ -1,4 +1,4 @@
-JavaScript is a lightweight programming language that is perhaps the most widely-used programming language today. It became known as a scripting language for web pages, and is now the de facto 'language of the web', having evolved from lightweight scripting roots to a full-fledged application language with powerful capabilities. But it is also widely used as an embedded language for server runtimes and desktop applications. 
+[JavaScript](http://en.wikipedia.org/wiki/JavaScript) (JS) is a lightweight programming language that is perhaps the most widely-used programming language today. It became known as a scripting language for web pages, and is now the de facto 'language of the web', having evolved from lightweight scripting roots to a full-fledged application language with powerful capabilities. But it is also widely used as an embedded language for server runtimes and desktop applications. 
 
 It now is a language of growing importance at the intersection of media/culture technology. Processing, a tool taught in many media arts and design programmes, has been rewritten for Javascript as `p5.js`. Javascript is embedded in Max/MSP (and with Max 8, this will include Node.js).
 
@@ -60,6 +60,7 @@ At the time of writing, it seems that for the most part it is safe to assume the
 ### Evolving browser standards and new features -- can I use them?
 
 [Can I use feature X?](https://caniuse.com/) [For example, what ES6 features are supported by different browsers?](https://caniuse.com/#search=es6)
+
 
 ## JS cheat sheet
 
@@ -127,6 +128,11 @@ Number.isInteger(Math.ceil(x)) === true;
 Number.isFinite(1/0) === false;
 x = Math.sqrt(-1) // returns NaN, which means "Not a Number"
 Number.isNaN(x) === true; // this is the safest way to test for NaN
+// Note, (NaN == NaN) returns false!!!
+
+function isUsableNumber(v) {
+	return typeof v === "number" && isFinite(v);
+}
 
 // string <-> number
 Number.parseFloat("27") === 27  // returns NaN on failure to parse the string into a number
@@ -330,14 +336,22 @@ sum = function() {
 }
 ```
 
+
+### Scope
+
+
+
+
+
 ### Variable scope
 
-Javascript has three ways to declare a variable (```const, let, & var```). Rule of thumb: **Use `const` whwere possible, and `let` otherwise. Never use `var`.**
+Javascript has three ways to declare a variable (```const, let``` and ```var```). Rule of thumb: **Use `const` whwere possible, and `let` otherwise. Never use `var`.**
 
-A `const` cannot be re-assigned to a new value; this can make understanding/debugging code easier. A `let` or `const` exists only within the {curly bracket} block scope it is defined in, which is usually what you want; a `var` exists everywhere within the function it is defined in, which is just weird. 
+`let` and `const` variables have **block** scope. That means, the variable is visible from that point until the end of the containing block (the closing `}` brace or end of the script), and cannot be redefined in this scope. That is, within any {block}, code can read and modify variables within its block, as well as any defined above it in outer blocks. Even nested inner functions can access and modify variables defined their outer function block scope -- even if the inner function has a longer lifetime (by being returned).
 
-What does block scope mean? Within any {block}, code can read and modify variables within its block, as well as any defined above it in outer blocks. Even nested inner functions can access and modify variables defined their outer function block scope -- even if the inner function has a longer lifetime (by being returned).
+The difference between `const` and `let`: a `const` cannot be re-assigned to a new value; this can make understanding/debugging code easier. 
 
+Older versions of JS only supported declaring variables with `var`. These have **function scope**, not block scope. Within a function, the ```var``` statement defines the function's private variables, which are visible from the start of the function onwards (i.e. before the actual declaration!), and can even be redefined with additional `var` statements. This is especially problematic with nested blocks, such as `if` and `for` loops, whose variables are also global to the containing function. It can be an easy source of hard-to-identify bugs. AVOID.
 
 ### classes
 
@@ -397,6 +411,8 @@ console.log(Rect.whatIsThis()) // "a rectangle"
 
 By the way, `get` and `set` can also be applied to plain objects too, not just classes/instances.
 
+#### Inheritance
+
 Classes can extend ("sub-class") another class; inheriting the methods of the parent. Be sure to call `super(...)` in the `constructor`. 
 
 ```javascript
@@ -424,7 +440,6 @@ console.log(a.isAnimal());  // true
 a.speak(); // "woof", "zzz"
 ```
 
-Classes can also inherit from functions (simply, the function becomes the `super` constructor of the new class). This is good because lots of older pre-ES6 code uses function-based classes. 
 
 More weird stuff:
 
@@ -444,6 +459,41 @@ class Foo {
 
 let f = new Foo();
 foo.zap(); // this is a method whose name was generated programmatically!
+```
+
+Each object links to a "prototype" from which properties can be inherited. By default, objects link to ```Object.prototype```. The prototype is used when we index a key that the object doesn't contain; in that case, it automatically tries to index the prototype; and so on until we reach Object.prototype, in which case we return undefined. This is *delegation*. 
+
+- Note: prototypes are not like strongly-typed classes, as they can be dynamically modified.
+- Use ```obj.hasOwnProperty(key)``` to bypass the prototype chain.
+
+Functions can also stand in as classes (the function becomes the class constructor). THhs classes can also inherit from a function: the function becomes the `super` constructor of the new class. This is good because lots of older pre-ES6 code uses function-based classes. 
+
+```javascript
+// Here is a class defined as a function:
+// define a function to be a constructor
+// typically we capitalize constructor names:
+let Quo = function(string) {
+	// add "status" property to new object:
+	this.status = string;
+	// note, no return value needed (the returned object is implicit)
+}
+
+// add a method to the new prototype:
+Quo.prototype.get_status = function() {
+	return this.status;
+}
+
+// invoke constructor:
+let q = new Quo("confused");
+
+class Vadis extends Quo {
+	constructor(stat) {
+		super(stat);
+	}
+}
+
+let v = new Vadis("que?");
+v.get_status(); // "que?"
 ```
 
 ### Exceptions
@@ -480,7 +530,8 @@ What ```this``` refers to depends on how the function was invoked:
 - via function```.apply()```: ```this``` is the first argument of apply (the second argument is a list of arguments passed to the function)
 - via function```.call()```: ```this``` is the first argument of call (the remaining arguments are passed to the function)
 - as a function: ```this``` refers to the global object. **This is a major cause of bugs!** In particular, calling a constructor without using ```new``` is a common mistake that leads to a terrible mess.
-	
+	- Capitalize constructors to help you notice these bugs
+
 Functions can be defined anywhere an expression can appear, even inside other functions (in which case they can access private variables of the outer function). However, because of the way ```this``` is defined, inner functions do not inherit ```this``` from the outer function. The usual workaround is as follows:
 
 ```
@@ -497,8 +548,6 @@ myobj.outer = function() {
 
 If you can understand this, then you have mastered one half of JavaScript's complexity. 
 
-
-
 ### Regular Expressions
 
 A *regular expression* specifies the syntax of a simple (type-3) language. They are used to search and replace information from strings. RegExps are usually fast, but are difficult to write (and read!), which means they are common sources of bugs.
@@ -510,6 +559,8 @@ Regular expressions are denoted with ```/``` delimiters:
 ```javascript
 var r = /pattern/;
 ```
+
+The language of patterns is really hard to remember and to debug. Recommend using an online Regex editor to build up your patterns, such as [https://regexr.com](https://regexr.com).
 
 - anchors:
 	- ```^``` at the start anchors the pattern at the beginning of the string. Without it, the pattern can skip characters until it finds a matching start point.
@@ -557,10 +608,7 @@ Use ```regex.test(string)``` to simply test for matches; it will return true or 
 
 ## The bad parts
 
-
-Some of the older features of JS still exist, for backward compatibility, but are highly discouraged. Others simply can't be avoided, but should be borne in mind, as they can be the cause of bugs.
-
-
+Some older features of JS still exist, for backward compatibility, but are highly discouraged. Others simply can't be avoided, but should be borne in mind, as they can be the cause of bugs.
 
 **True and false are approximate. Use `===` not `==`, `!==` not `!=` etc.**
 
@@ -580,6 +628,25 @@ But it can be surprising, e.g. ```0.1 + 0.2 === 0.3``` returns false. (To test t
 
 Also because of IEEE, ```NaN !== NaN```, which is really weird.
 
+**Inheritance is weird**
+
+- Iterating objects may pick up properties and methods from the prototype chain. 
+	- Use ```.hasOwnProperty()```.
+
+**Other tips**
+
+Generally, JavaScript tries to make things easier for you, which eventually makes you confused.
+
+- Optional syntax means that mistakes are often not found by the parser
+	- Always put semicolons, always wrap blocks in { }. 
+- There are lots of bad syntax possibilities and bad library functions in JavaScript that you will find in production code and online tutorials. Don't trust what you find.
+
+On the other hand, regular expressions are hard to read and write, causing many bugs (and security vulnerabilities!)
+
+
+
+
+---
 
 ## Browser APIs: Canvas
 
