@@ -118,6 +118,10 @@ This file is a JSON configuration to tell node-gyp how to build files. Similar t
 
 [Bindings.gyp reference docs](https://gyp.gsrc.io/docs/InputFormatReference.md)
 
+### Tips
+
+Relative paths are OK in a binding.gyp file, and in most cases are relative *to* the binding.gyp file location. However for some reason, relative library search paths need an extra `../` in front of them.
+
 Node-gyp disables exceptions by default, but if you need them:
 
 ```javascript
