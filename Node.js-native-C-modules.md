@@ -15,6 +15,8 @@ Overview:
 
 [Here's a quick tutorial on the `napi` API](https://hackernoon.com/n-api-and-getting-started-with-writing-c-addons-for-node-js-cf061b3eae75)
 
+Note that there is a confusingly similar named `node-addon-api`, which is just a C++ wrapper around the N-API. 
+
 ### Why use N-API?
 
 There are several different APIs for developing native (i.e. C/C++) Node.js modules. Until recently, the recommended API was called [`nan`](https://github.com/nodejs/nan), however this C++ API does not guarantee stability. But nowadays it is recommended instead to use the [`napi`](https://nodejs.org/api/n-api.html) API, which does guarantee ABI stability. There is also a C++ wrapper of this API, with the confusingly-similar name of [`node-addon-api`](https://github.com/nodejs/node-addon-api). 
@@ -109,7 +111,35 @@ The main methods are `node-gyp rebuild` to build the module and `node-gyp clean`
 
 ### Bindings.gyp
 
-This file is a JSON configuration to tell node-gyp how to build files. It has very many options. 
+This file is a JSON configuration to tell node-gyp how to build files. Similar to a `makefile` or `CMakeLists.txt` file, this specifies the details of how to compile the code, including things like additional include paths, library paths, defines, linker options, etc., but it does so as a JSON structure rather than a sequence of commands. It has very many options. 
 
-[Docs](https://gyp.gsrc.io/docs/InputFormatReference.md)
+[Bindings.gyp reference docs](https://gyp.gsrc.io/docs/InputFormatReference.md)
 
+Node-gyp disables exceptions by default, but if you need them:
+
+```javascript
+		"cflags!": [ "-fno-exceptions" ],
+		"cflags_cc!": [ "-fno-exceptions" ],
+```
+
+## The C++ node-addon-api
+
+If you want to use the C++ wrapper of `napi`:
+- install it: `npm install --save-dev node-addon-api`
+- add to binding.gyp: 
+	- `'include_dirs': [ "<!@(node -p \"require('node-addon-api').include\")" ],`
+	- `'dependencies': ["<!(node -p \"require('node-addon-api').gyp\")" ],`
+	- `'defines': [ 'NAPI_DISABLE_CPP_EXCEPTIONS' ]`
+- The C++ file looks like this instead:
+
+```c++
+#include <napi.h>
+
+Napi::Object InitAll(Napi::Env env, Napi::Object exports) {
+  return exports;
+}
+```
+
+[Introductory slides here](https://www.slideshare.net/Codemotion/nodejs-native-addons-from-zero-to-hero-nicola-del-gobbo-codemotion-rome-2018)
+
+[There's a full introduction here](https://medium.com/@atulanand94/beginners-guide-to-writing-nodejs-addons-using-c-and-n-api-node-addon-api-9b3b718a9a7f)
