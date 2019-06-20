@@ -23,11 +23,36 @@ There are several different APIs for developing native (i.e. C/C++) Node.js modu
 
 Assuming a module called "addon":
 
-```
+```bash
 mkdir addon
 cd addon
 git init
 npm init
+npm install --save bindings
+npm install --save-dev node-gyp
+```
+
+Edit the `package.json` to include `"gypfile": true`
+
+Create a `binding.gyp` file (the code below assumes module name is "addon"):
+
+```javascript
+{
+    "targets": [{
+        "target_name": "addon",
+        "sources": [ "addon.cpp" ],
+        "defines": [],
+        "cflags": ["-std=c++11", "-Wall", "-pedantic"],
+        "include_dirs": [],
+        "libraries": [],
+        "dependencies": [],
+        "conditions": [
+            ['OS=="win"', {}],
+            ['OS=="mac"', {}],
+            ['OS=="linux"', {}],
+        ],
+    }]
+}
 ```
 
 ## Binding.gyp 
