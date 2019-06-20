@@ -32,7 +32,7 @@ npm install --save bindings
 npm install --save-dev node-gyp
 ```
 
-Edit the `package.json` to include `"gypfile": true`
+Edit the `package.json` to add `"gypfile": true`
 
 Create a `binding.gyp` file (the code below assumes module name is "addon"):
 
@@ -53,6 +53,44 @@ Create a `binding.gyp` file (the code below assumes module name is "addon"):
         ],
     }]
 }
+```
+
+A minimal `addon.cpp`:
+
+```c++
+#include <node_api.h> 
+#include <assert.h>
+#include <stdio.h> 
+#include <stdlib.h>
+
+napi_value Hello(napi_env env, const napi_callback_info info) {
+    printf("hello\n");
+    return nullptr;
+}
+
+napi_value Goodbye(napi_env env, const napi_callback_info info) {
+    napi_value msg;
+    napi_create_string_utf8(env, "ciao", NAPI_AUTO_LENGTH, &msg);
+    return msg;
+}
+
+napi_value Init(napi_env env, napi_value exports) {
+    napi_property_descriptor export_properties[] = {
+	{
+		"Hello", nullptr, Hello,
+		nullptr, nullptr, nullptr, napi_default, nullptr
+	},
+	{
+		"Goodbye", nullptr, Goodbye,
+		nullptr, nullptr, nullptr, napi_default, nullptr
+	},
+    };
+    assert(napi_define_properties(env, exports, 
+	sizeof(export_properties) / sizeof(export_properties[0]), export_properties) == napi_ok);
+    return exports;
+}
+
+NAPI_MODULE(NODE_GYP_MODULE_NAME, Init)
 ```
 
 ## Binding.gyp 
