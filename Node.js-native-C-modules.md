@@ -99,6 +99,12 @@ const addon = require("./index.js");
 console.log(addon);
 ```
 
+### Build & test:
+
+```bash
+npm install
+node test.js
+```
 
 ## Node-gyp
 
