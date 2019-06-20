@@ -101,6 +101,15 @@ console.log(addon);
 module.exports = addon;
 ```
 
-## Binding.gyp 
+## Node-gyp
 
-https://gyp.gsrc.io/docs/InputFormatReference.md
+Node-gyp is a command-line utility for compiling C/C++ code into binaries. It was designed for building node.js modules, but it can also compile general libraries and executables. 
+
+The main methods are `node-gyp rebuild` to build the module and `node-gyp clean` to delete all build files again
+
+### Bindings.gyp
+
+This file is a JSON configuration to tell node-gyp how to build files. It has very many options. 
+
+[Docs](https://gyp.gsrc.io/docs/InputFormatReference.md)
+
