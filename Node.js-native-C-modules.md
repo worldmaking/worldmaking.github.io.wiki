@@ -1,5 +1,10 @@
 # Writing Node.js modules in C/C++ ("native modules")
 
+
+
+
+## Node.js C API ("napi" or "node_api.h")
+
 [The API reference docs are here](https://nodejs.org/api/n-api.html#n_api_napi_get_global) -- but they are really a reference, and not a good place to learn from initially.
 
 [There is an official repository of examples here](https://github.com/nodejs/abi-stable-node-addon-examples/)
