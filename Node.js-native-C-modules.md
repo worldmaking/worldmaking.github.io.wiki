@@ -93,6 +93,14 @@ napi_value Init(napi_env env, napi_value exports) {
 NAPI_MODULE(NODE_GYP_MODULE_NAME, Init)
 ```
 
+And a minimal starting `index.js`:
+
+```javascript
+const addon = require('bindings')('addon');
+console.log(addon);
+module.exports = addon;
+```
+
 ## Binding.gyp 
 
 https://gyp.gsrc.io/docs/InputFormatReference.md
