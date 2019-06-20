@@ -2,7 +2,7 @@
 
 Overview:
 - make project folder as a git repo
-- as a Node.js module, it is defined in a `package.json` file
+- as a Node.js module, it is defined for `npm` in a `package.json` file
 - write C++ code against the Node.js API
 - build it with `node-gyp` via definitions in a `binding.gyp` file
 - test it / wrap it with a `index.js` file
