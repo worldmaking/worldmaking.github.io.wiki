@@ -11,3 +11,17 @@ ssh-keygen -t rsa
 # id_rsa.pub is the public key that gets uploaded to the server
 # e.g. to your account on github
 ```
+
+## Remote (SSH)
+
+```bash
+# launch remote gui apps on local
+ssh -X <command>
+
+# launch remote gui apps on remote
+export DISPLAY=:0
+<command>
+```
+
+multi-cast ssh: look at `mssh <user@domain> host1 host2 host3 etc.`
+in an ssh -X context: `dbus-launch mssh ...`
