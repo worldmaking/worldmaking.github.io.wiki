@@ -95,13 +95,24 @@ napi_value Init(napi_env env, napi_value exports) {
 NAPI_MODULE(NODE_GYP_MODULE_NAME, Init)
 ```
 
-And a minimal starting `index.js`:
+A minimal `index.js` as the entry-point for the module:
 
 ```javascript
 const addon = require('bindings')('addon');
-console.log(addon);
+// module.exports defines what the module actually exposes to code that loads it:
 module.exports = addon;
 ```
+
+Why `module.exports = addon`? In fact most native modules use a javascript wrapper, setting `index.js` as the entry point for the module. This lets you wrap the native code with extra features that are much easier to write in javascript than in C++. 
+
+A minimal `test.js`:
+
+```javascript
+const assert = require("assert")
+const addon = require("./index.js");
+console.log(addon);
+```
+
 
 ## Node-gyp
 
