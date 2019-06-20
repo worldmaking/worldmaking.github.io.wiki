@@ -1,5 +1,11 @@
 # Writing Node.js modules in C/C++ ("native modules")
 
+Overview:
+- make project folder as a git repo
+- as a Node.js module, it is defined in a `package.json` file
+- write C++ code against the Node.js API
+- build it with `node-gyp` via definitions in a `binding.gyp` file
+- test it / wrap it with a `index.js` file
 
 ## N-API, AKA Node.js C API, "napi" or "node_api.h"
 
@@ -12,6 +18,17 @@
 ## Why use N-API?
 
 There are several different APIs for developing native (i.e. C/C++) Node.js modules. Until recently, the recommended API was called [`nan`](https://github.com/nodejs/nan), however this C++ API does not guarantee stability. But nowadays it is recommended instead to use the [`napi`](https://nodejs.org/api/n-api.html) API, which does guarantee ABI stability. There is also a C++ wrapper of this API, with the confusingly-similar name of [`node-addon-api`](https://github.com/nodejs/node-addon-api). 
+
+### Starting a new module project:
+
+Assuming a module called "addon":
+
+```
+mkdir addon
+cd addon
+git init
+npm init
+```
 
 ## Binding.gyp 
 
