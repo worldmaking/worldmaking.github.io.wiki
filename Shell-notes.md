@@ -15,7 +15,36 @@ ssh-keygen -t rsa -C "grrrwaaa@gmail.com"
 # id_rsa is your private file, do not share
 ```
 
+### copy ssh key to a server
+
+```bash
+scp ~/.ssh/id_rsa.pub user@domain:./
+# Then, log into the server and execute the following commands:
+ssh user@domain
+mkdir .ssh
+chmod 700 .ssh
+cd .ssh
+touch authorized_keys
+touch authorized_keys2
+chmod 600 authorized_keys
+chmod 600 authorized_keys2
+cat ../id_rsa.pub >> authorized_keys
+cat ../id_rsa.pub >> authorized_keys2
+rm ../id_rsa.pub
+exit
+```
+
 ### remote ssh
+
+```bash
+# enter server:
+ssh user@domain
+# exit server:
+exit
+
+# copy local file to server
+scp localfilepath user@domain:./
+```
 
 ```bash
 # launch remote gui apps on local
