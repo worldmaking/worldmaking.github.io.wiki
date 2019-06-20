@@ -15,11 +15,11 @@ Overview:
 
 [Here's a quick tutorial on the `napi` API](https://hackernoon.com/n-api-and-getting-started-with-writing-c-addons-for-node-js-cf061b3eae75)
 
-## Why use N-API?
+### Why use N-API?
 
 There are several different APIs for developing native (i.e. C/C++) Node.js modules. Until recently, the recommended API was called [`nan`](https://github.com/nodejs/nan), however this C++ API does not guarantee stability. But nowadays it is recommended instead to use the [`napi`](https://nodejs.org/api/n-api.html) API, which does guarantee ABI stability. There is also a C++ wrapper of this API, with the confusingly-similar name of [`node-addon-api`](https://github.com/nodejs/node-addon-api). 
 
-### Starting a new module project:
+## Starting a new module project:
 
 Assuming a module called "addon":
 
