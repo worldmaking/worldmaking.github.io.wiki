@@ -7,20 +7,6 @@ Overview:
 - build it with `node-gyp` via definitions in a `binding.gyp` file
 - test it / wrap it with a `index.js` file
 
-## N-API, AKA Node.js C API, "napi" or "node_api.h"
-
-[The API reference docs are here](https://nodejs.org/api/n-api.html#n_api_napi_get_global) -- but they are really a reference, and not a good place to learn from initially.
-
-[There is an official repository of examples here](https://github.com/nodejs/abi-stable-node-addon-examples/)
-
-[Here's a quick tutorial on the `napi` API](https://hackernoon.com/n-api-and-getting-started-with-writing-c-addons-for-node-js-cf061b3eae75)
-
-Note that there is a confusingly similar named `node-addon-api`, which is just a C++ wrapper around the N-API. 
-
-### Why use N-API?
-
-There are several different APIs for developing native (i.e. C/C++) Node.js modules. Until recently, the recommended API was called [`nan`](https://github.com/nodejs/nan), however this C++ API does not guarantee stability. But nowadays it is recommended instead to use the [`napi`](https://nodejs.org/api/n-api.html) API, which does guarantee ABI stability. There is also a C++ wrapper of this API, with the confusingly-similar name of [`node-addon-api`](https://github.com/nodejs/node-addon-api). 
-
 ## Starting a new module project:
 
 Assuming a module called "addon":
@@ -132,6 +118,23 @@ Node-gyp disables exceptions by default, but if you need them:
 		"cflags!": [ "-fno-exceptions" ],
 		"cflags_cc!": [ "-fno-exceptions" ],
 ```
+
+
+## N-API, AKA Node.js C API, "napi" or "node_api.h"
+
+[The API reference docs are here](https://nodejs.org/api/n-api.html#n_api_napi_get_global) -- but they are really a reference, and not a good place to learn from initially.
+
+[There is an official repository of examples here](https://github.com/nodejs/abi-stable-node-addon-examples/)
+
+[Here's a quick tutorial on the `napi` API](https://hackernoon.com/n-api-and-getting-started-with-writing-c-addons-for-node-js-cf061b3eae75)
+
+Note that there is a confusingly similar named `node-addon-api`, which is just a C++ wrapper around the N-API. 
+
+### Why use N-API?
+
+There are several different APIs for developing native (i.e. C/C++) Node.js modules. Until recently, the recommended API was called [`nan`](https://github.com/nodejs/nan), however this C++ API does not guarantee stability. But nowadays it is recommended instead to use the [`napi`](https://nodejs.org/api/n-api.html) API, which does guarantee ABI stability. There is also a C++ wrapper of this API, with the confusingly-similar name of [`node-addon-api`](https://github.com/nodejs/node-addon-api). 
+
+---
 
 ## The C++ node-addon-api
 
