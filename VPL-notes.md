@@ -10,7 +10,11 @@ Strongly-typed ports can help assist users in limiting connections or suggestion
 
 See note below about hot/cold inlets. 
 
-In asynchronous contexts, there may be a specific order in which outlets 'fire'. In synchronous contexts, they are understood as 'firing' all at once. 
+In asynchronous contexts, there may be a specific order in which outlets 'fire'. In synchronous contexts, they are understood as 'firing' all at once.
+
+## Synchronous vs. asynchronous
+
+In a sync context, all nodes output at the same moment, usually at some regular interval. In async, nodes may output at different rates and more or less sporadic intervals. 
 
 ## Definition vs. use (e.g. class vs. instance)
 
@@ -53,8 +57,8 @@ In text-based languages, control flow operations include: goto (generic jump), i
 
 ## Push vs. Pull
 
-- Push: the update of a source then propagates to (invokes) every sink it is connected to. 
-- Pull: a sink's need pulls from every source it is connected to.
+- Push (data-driven): the update of a source then propagates to (invokes) every sink it is connected to. 
+- Pull (demand-driven): a sink's need pulls from every source it is connected to.
 
 These are trivial for trees, but require care for graphs.
 
