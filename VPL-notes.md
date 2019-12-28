@@ -10,11 +10,15 @@ Strongly-typed ports can help assist users in limiting connections or suggestion
 
 See note below about hot/cold inlets. 
 
+Inlets could also limit or conform incoming data, e.g. limiting to certain ranges. Inlets might also have default values if the node will be invoked but no data has yet been received.
+
 In asynchronous contexts, there may be a specific order in which outlets 'fire'. In synchronous contexts, they are understood as 'firing' all at once.
 
 ## Synchronous vs. asynchronous
 
-In a sync context, all nodes output at the same moment, usually at some regular interval. In async, nodes may output at different rates and more or less sporadic intervals. 
+In a sync context, all nodes output at the same moment, usually at some regular interval. In async, nodes may output at different rates and more or less sporadic intervals. E.g. in Max audio & gen cables are sync, everything else is async.
+
+Joins in sync need to be interpreted in a certain way. In Max, audio joins implicitly sum their values.
 
 ## Definition vs. use (e.g. class vs. instance)
 
@@ -72,7 +76,13 @@ A whole patch can also act like a node within another patch; the top-level patch
 
 Parts of a patch can be 'grouped', and possibly encapsulated, for ease of editing and self-documentation. It has no effect on the process output (in Max these are called "subpatchers"). 
 
+## Arguments
 
+A node may have some configuration arguments, which shape how the node operates. It could be to set initial internal state, or it might modify the internal operations. 
+
+Distinguish between static (const) and dynamic configuration: static is permanent (between edits), dynamic could be changed according to data the node receives in normal operation. Static is like macro or templates: allows optimization at code generation time. 
+
+Example: Max @attributes are usually dynamic, but in Gen they are static.
 
 # References
 
