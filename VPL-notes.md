@@ -19,10 +19,9 @@ An instance of a definition allocates it, and may have its own independently var
 
 ## Stateful vs. stateless nodes (process vs. operation, nontrivial vs. trivial, non-const vs const functions)
 
-A stateless node is like a chemical reaction: the output depends only on the immediate input. It does not depend on previous inputs. 
-A stateful node is like a living cell: it carries some internal data between invocations, and the output depends both in on the input as well as the internal state. It has contingent history.
-A stateless node can be duplicated in code, or inlined, since it has no state to keep track of.
-A stateful node needs to allocate/manage memory for the code.
+A stateless node is like a chemical reaction: the output depends only on the immediate input. It does not depend on previous inputs. A stateless node can be duplicated in code, or inlined, since it has no state to keep track of.
+
+A stateful node is like a living cell: it carries some internal data between invocations, and the output depends both in on the input as well as the internal state. It has contingent history. A stateful node needs to allocate/manage memory for the code.
 
 ## Pure vs. Impure
 
@@ -47,15 +46,15 @@ In text-based languages, control flow operations include: goto (generic jump), i
 
 ## Tree vs. Directed Acyclic Graph (DAG) vs. Directed Graph vs. Undirected Graph
 
-Tree: A node only has one parent/source. There is one node that is the ancestor of all others (the root). Pathways from the root are only splits, there are no joins. The tree can be traversed easily using depth-first or breadth-first algorithms.
-DAG: There can be multiple parents/sources for each node. That is, there are both splits and joins in the pathways. Traversal requires some kind of memoization to avoid infinite loops.
-DG: A node may be its own ancestor (perhaps with several steps in between). Even more care (memoization) is needed to avoid infinite loops in traversal, as well as infinite loops in execution. 
-UG: Nodes may be related but it is not given whether one is ancestor to the other. 
+- Tree: A node only has one parent/source. There is one node that is the ancestor of all others (the root). Pathways from the root are only splits, there are no joins. The tree can be traversed easily using depth-first or breadth-first algorithms.
+- DAG: There can be multiple parents/sources for each node. That is, there are both splits and joins in the pathways. Traversal requires some kind of memoization to avoid infinite loops.
+- DG: A node may be its own ancestor (perhaps with several steps in between). Even more care (memoization) is needed to avoid infinite loops in traversal, as well as infinite loops in execution. 
+- UG: Nodes may be related but it is not given whether one is ancestor to the other. 
 
 ## Push vs. Pull
 
-Push: the update of a source then propagates to (invokes) every sink it is connected to. 
-Pull: a sink's need pulls from every source it is connected to.
+- Push: the update of a source then propagates to (invokes) every sink it is connected to. 
+- Pull: a sink's need pulls from every source it is connected to.
 
 These are trivial for trees, but require care for graphs.
 
@@ -73,5 +72,5 @@ Parts of a patch can be 'grouped', and possibly encapsulated, for ease of editin
 
 # References
 
-[Unreal blueprints](https://docs.unrealengine.com/en-US/Engine/Blueprints/TechnicalGuide/index.html)
-[vvvv](https://visualprogramming.net)
+- [Unreal blueprints](https://docs.unrealengine.com/en-US/Engine/Blueprints/TechnicalGuide/index.html)
+- [vvvv](https://visualprogramming.net)
