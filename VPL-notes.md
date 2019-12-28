@@ -2,6 +2,15 @@
 
 # Concepts
 
+## Inputs & outputs
+
+Nodes have inputs and outputs (AKA inlets and outlets, or in/out ports). Ports can be strongly typed, i.e. accepting/sending specific types of data. Or they may be generic, accepting/sending a range of types of data, or even any type of data. 
+
+Strongly-typed ports can help assist users in limiting connections or suggestions for nodes to connect to. 
+
+See note below about hot/cold inlets. 
+
+In asynchronous contexts, there may be a specific order in which outlets 'fire'. In synchronous contexts, they are understood as 'firing' all at once. 
 
 ## Definition vs. use (e.g. class vs. instance)
 
@@ -23,17 +32,18 @@ Impure if a node's operation has side effects; i.e. whether its invocation also 
 
 Exec connections determine the order of operation. An exec output can connect to only one exec input, which defines the next operation to take place, but several exec cables may connect to the same exec input (i.e. a control flow join). Control flow nodes may have multiple exec outputs, e.g. for the true/false paths of an if block. 
 
-In many VPLs, exec is not explicit, but derived from the data flow; sometimes using the concept of 'hot' and 'cold' inlets (data received on a hot inlet will trigger the operation; data on a cold inlet will cache until the next invocation). Special objects can be used to make control-flow order explicit (e.g. trigger object in Max). 
+In many VPLs, exec is not explicit, but derived from the data flow; sometimes using the concept of 'hot' and 'cold' inlets (data received on a hot inlet will trigger the operation; data on a cold inlet will cache until the next invocation). Special objects can be used to make control-flow order explicit (e.g. trigger object in Max).
+
+Exec rules are needed for any operations with side effects (including stateful ops). Exec can be implict for pure, stateless operations.  
 
 Related concept:
 
-## Data-flow vs Control-flow
+## Data-flow graph (DFG) vs Control-flow graph (CFG)
 
 Data flow helps define where the data needed by an operation comes from. Control-flow defines what order operations take place. 
 Data-flow tends to have a more functional-programming flavour. Control-flow has a more procedural-programming flavour.
 
-In text-based languages, control flow operations include: goto (generic jump), if/elseif/else AKA switch (forward jumps), for/forEach/while/until etc. (backward jumps), subroutine/function call + return (jump & return), wait/resume (coroutine/fiber pause and restore), and dynamic load/exec (i.e. interpret new data as code). 
-
+In text-based languages, control flow operations include: goto (generic jump), if/elseif/else AKA switch (forward jumps), for/forEach/while/until etc. (backward jumps), subroutine/function call + return (jump & return), wait/resume (coroutine/fiber pause and restore), and dynamic load/exec (i.e. interpret new data as code).  
 
 ## Tree vs. Directed Acyclic Graph (DAG) vs. Directed Graph vs. Undirected Graph
 
@@ -41,8 +51,6 @@ Tree: A node only has one parent/source. There is one node that is the ancestor 
 DAG: There can be multiple parents/sources for each node. That is, there are both splits and joins in the pathways. Traversal requires some kind of memoization to avoid infinite loops.
 DG: A node may be its own ancestor (perhaps with several steps in between). Even more care (memoization) is needed to avoid infinite loops in traversal, as well as infinite loops in execution. 
 UG: Nodes may be related but it is not given whether one is ancestor to the other. 
-
-Generally, the DFG 
 
 ## Push vs. Pull
 
