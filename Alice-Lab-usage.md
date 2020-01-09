@@ -31,3 +31,7 @@ https://safety.yorku.ca/erg/
 ## If your access card stops working:
 
 Contact Graham, or Terry Wright.
+
+## Github
+
+To be added to the Alicelab github team (https://github.com/orgs/worldmaking/teams/alicelab), you can ask Alex to add your Github user account. 
