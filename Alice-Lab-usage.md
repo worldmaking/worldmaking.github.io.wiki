@@ -19,14 +19,19 @@ https://safety.yorku.ca/erg/
 
 The Vive beacons, the speakers, and several other ceiling-mounted devices are powered from a remote-controlled set of power strips. These can all be turned on & off at once using the remote controller hanging by the fire extinguisher near the main doors.
 
-The pwd for all computers is the same. 
+The smaller Canon projectors use the same remote -- it is better to stand where all three can be seen to turn them on. The HDMI cables to these projectors are currently coming down the wall near Clyde.
 
-The wifi responds to whiterabbit.
+The pwd for all computers is the same. The wifi responds to whiterabbit.
 
-## If you are the last person to leave the room:
+## When you leave the room:
 
-Turn of the lights, the ceiling grid (using the remote hanging next to the light switches), and any computers that have been left switched on. 
+- Take your trash with you -- there is a trash can right around the corner from the lab. 
+- Make sure that when you leave the main doors close with a click. Please do not swing them shut hard -- the lock sometimes freaks out that way.
 
-Make sure that the back door is properly locked (that is, in the angled position). 
+### If you are the last one to leave:
 
-Take your trash with you -- there is a trash can right around the corner from the lab. 
+- Make sure that the back door is properly locked (that is, in the angled position). 
+- Turn off any computers that have been left switched on (unless marked with a note not to). 
+- Turn off the ceiling grid (using the remote hanging next to the light switches), and
+- Make sure that when you leave the main doors close with a click. Please do not swing them shut hard -- the lock sometimes freaks out that way.
+
