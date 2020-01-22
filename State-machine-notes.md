@@ -42,6 +42,7 @@ See
 ## Rationale
 
 - easier to understand
+- can be designed as a diagram
 - reduces bugs, scales well with complexity
 - behaviour decoupled from components (e.g. can be declarative), supports agile/exploratory dev
 
