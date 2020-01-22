@@ -49,9 +49,9 @@ Making the abstract state machine fully declarative data structure:
 
 - an initial state (string) 
 - a dictionary of named finite states, each having
-  - named actions generated on entry & exit of the state
+  - named actions (with arguments?) generated on entry & exit of the state
   - a list of sub-state machines, defined in the same way as the top-level state machine
-  - a dictionary of named events it can handle, each with
+  - a dictionary of named events it can handle (with arguments?), each with
     - optional conditions
   
 Here events come in to the system, in series, as string names and perhaps additional context data to be used in conditions; and actions come out of the system in a similar way (e.g. they can be accumulated into a FIFO list, or invoke handlers immediately)
