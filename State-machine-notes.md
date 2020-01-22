@@ -21,6 +21,8 @@ Statecharts are **hierarchical** state machines, in that one high-level state ma
 
 - When enterering the high-level state, the sub-statemachine is initialized; 
 - when leaving the high-level state, the sub-statemachine is terminated (including firing its exit actions).  
+- the order of execution of entry actions must always proceed from the outermost state to the innermost state
+- order of exit actions proceeds in the exact reverse order, starting from the innermost state
 
 A sub-statemachine can contain sub-sub-statemachines and so on.
 
