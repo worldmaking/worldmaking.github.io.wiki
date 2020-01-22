@@ -23,6 +23,7 @@ Statecharts are **hierarchical** state machines, in that one high-level state ma
 - when leaving the high-level state, the sub-statemachine is terminated (including firing its exit actions).  
 - the order of execution of entry actions must always proceed from the outermost state to the innermost state
 - order of exit actions proceeds in the exact reverse order, starting from the innermost state
+- a high-level transition can point to a specific state in a sub-statemachine
 
 A sub-statemachine can contain sub-sub-statemachines and so on.
 
@@ -38,6 +39,7 @@ See
 - https://statecharts.github.io
 - https://barrgroup.com/embedded-systems/how-to/introduction-hierarchical-state-machines
 - https://xstate.js.org/docs/
+- [Harel, David. "Statecharts: A Visual Formalism for Complex Systems." Science of Computer Programming 8, North-Holland, 1987.](http://www.wisdom.weizmann.ac.il/~dharel/SCANNED.PAPERS/Statecharts.pdf)
 
 ## Rationale
 
