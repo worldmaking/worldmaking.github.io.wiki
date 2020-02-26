@@ -22,7 +22,7 @@ git checkout -b nameOfNewBranch
 # now set github.com to track this branch (so others can access it too)
 git push -u origin nameOfNewBranch
 ```
-**Workflow:**
+**Branching Workflow:**
 - Always make changes on a _feature_ branch, only
 - when ready to move changes to _develop_ branch:
 1. merge _develop_ into _feature_ 
