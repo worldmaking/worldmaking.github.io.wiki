@@ -5,7 +5,7 @@
 - Always is release-ready (anyone can clone/download and it works)
 - only merge develop into master when the team agrees (suggest always opening a github issue to resolve this)
 
-**Develop**
+**Develop Branch**
 - Should always build & work
 - feature branches fork from here (i.e. on branch 'develop' do:
 ```shell 
