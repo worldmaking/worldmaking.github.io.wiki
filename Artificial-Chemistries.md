@@ -4,9 +4,7 @@ AC's were proposed by John McCaskill, but probably the best known example ("AlCh
 
 [A comprehensive general introduction can be found here](https://link.springer.com/referenceworkentry/10.1007%2F978-1-4614-1800-9_13)
 
-Here is a [remarkable collection of browser-based demos](http://chorasimilarity.github.io/chemlambda-gui/dynamic/demos.html) of the ChemLambda system, which has strong influences from Fontana's work.
-
-<iframe width="480" height="360" src="https://www.youtube.com/embed/6LZvIkM6JqY?rel=0" frameborder="0" allowfullscreen></iframe>
+Here is a [remarkable collection of browser-based demos](http://chorasimilarity.github.io/chemlambda-gui/dynamic/demos.html) of the ChemLambda system, which has strong influences from Fontana's work. See https://www.youtube.com/watch?v=6LZvIkM6JqY
 
 > AC's have been used to investigate one of the most enduring questions of how life itself emerged from non-life, and how that boundary continues to be bridged (the field of "protobiology"). The emergence of life has not yet been observed in physical materials, however there are many hypotheses offered. In general the problem is how life-like behavior and organization emerges from simpler physical chemical systems; or at the very least, how new orders of structure emerge from simpler chemical models. Artificial chemistries (AC) are systems with similarities to models of physics and chemistry which can be used to explore these speculative models with more rigor.
 
