@@ -27,7 +27,7 @@ Like artificial life, in artificial chemistries the assumption holds that organi
 
 Artificial chemistries are also one possible attractive option to overcome the 'over-specified' nature of most artificial evolutionary and / or developmental systems: a mechanism by which new features come into being, new behaviors, new sensors, new evolutionary pathways, even new modes of evolution. They have also been applied to optimization problems, and to the modeling of social systems. 
 
-## Walter Fontana's Algorithmic Chemistry
+## Case study: Walter Fontana's Algorithmic Chemistry
 
 Fontana's basic conjecture was that adaptive systems are characterized by self-referential processes, in which combinatorial objects encode functions that act back on those same objects. He addressed this by taking two inspirations from chemistry:
 
@@ -107,7 +107,7 @@ Since at least the early 1960's people have enjoyed creating virtual machines to
 
 Steen Rasmussen took this idea and added genetic algorithms to evolve digital organisms in his *Coreworld* project; however complex evolution did not ensue, apparently because the assembly language was too brittle: mutations to code were far too likely to completely destroy a program. This problem of brittleness was overcome by the Tierra project.
 
-## Thomas Ray's Tierra
+## Case study: Thomas Ray's Tierra
 
 "We can think of evolution as an artist..." - Tom Ray, The Tierra Video
 
