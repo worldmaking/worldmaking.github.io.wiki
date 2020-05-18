@@ -132,7 +132,7 @@ Node-gyp disables exceptions by default, but if you need them:
 
 ## N-API, AKA Node.js C API, "napi" or "node_api.h"
 
-[The API reference docs are here](https://nodejs.org/api/n-api.html#n_api_napi_get_global) -- but they are really a reference, and not a good place to learn from initially.
+[The API reference docs are here](https://nodejs.org/api/n-api.html) -- but they are really a reference, and not a good place to learn from initially.
 
 [There is an official repository of examples here](https://github.com/nodejs/abi-stable-node-addon-examples/)
 
