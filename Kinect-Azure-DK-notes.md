@@ -22,4 +22,13 @@ With that, I found that the best textured pointcloud was from the NFOV binned de
 
 ## Sensor SDK
 
-Build via cmake
+No need to build on windows, the SDK is installed in `C:/Program Files/Azure Kinect SDK v1.4.0/sdk`
+
+Minimal test:
+
+```c++ 
+uint32_t count = k4a_device_get_installed_count();
+```
+
+
+
