@@ -129,6 +129,28 @@ Node-gyp disables exceptions by default, but if you need them:
 		"cflags_cc!": [ "-fno-exceptions" ],
 ```
 
+To specify things according to the OS platform (important for different libraries, for example):
+
+```javascript
+        "conditions": [
+            ['OS=="win"', {}],
+            ['OS=="mac"', {}],
+            ['OS=="linux"', {}],
+        ],
+
+```
+
+
+Does your module depend on a dll? If so, you might get weird 'module could not be found' errors, because node can't find the dll in question. To fix, add a 'copies' section to the binding.gyp. Probably this should be inside the "conditions" section for 'OS=="win"'.
+
+```javascript
+        "copies": [{
+            'destination': './build/Release',
+            'files': [
+                "<path to dll>"
+            ]
+        }],
+```
 
 ## N-API, AKA Node.js C API, "napi" or "node_api.h"
 
