@@ -20,7 +20,28 @@ npm install --save bindings
 npm install --save-dev node-gyp
 ```
 
-Edit the `package.json` to add `"gypfile": true`
+Edit the `package.json` to add `"gypfile": true`. You might also want to set a postinstall script to run a test after each build:
+
+```javascript
+{
+  "name": "<module name>",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "node test.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bindings": "^1.5.0"
+  },
+  "devDependencies": {
+    "node-gyp": "^6.1.0"
+  },
+  "gypfile": true
+}
+```
 
 Create a `binding.gyp` file (the code below assumes module name is "addon"):
 
