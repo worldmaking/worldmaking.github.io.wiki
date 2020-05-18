@@ -181,7 +181,21 @@ Does your module depend on a dll? If so, you might get weird 'module could not b
 
 [Here's a quick tutorial on the `napi` API](https://hackernoon.com/n-api-and-getting-started-with-writing-c-addons-for-node-js-cf061b3eae75)
 
-Note that there is a confusingly similar named `node-addon-api`, which is just a C++ wrapper around the N-API. 
+Note that there is a confusingly similar named `node-addon-api`, which is just a C++ wrapper around the N-API.
+
+Getting argument values in a call:
+
+```javascript
+napi_value methodname(napi_env, const napi_callback_info info) {
+	size_t argc = 1; // expect 1 arg
+	napi_value argv[1]; // this array holds the args
+	status = napi_get_cb_info(env, info, &argc, argv, NULL, NULL);
+
+// or
+	napi_value this; // this holds the `this` value of the function
+	void * data; // this is the implicit void * data attached to the function (if any)
+	status = napi_get_cb_info(env, info, &argc, argv, &this, &data);
+``` 
 
 ### Why use N-API?
 
