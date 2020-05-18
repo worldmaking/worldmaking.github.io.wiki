@@ -189,12 +189,12 @@ Getting argument values in a call:
 napi_value methodname(napi_env, const napi_callback_info info) {
 	size_t argc = 1; // expect 1 arg
 	napi_value argv[1]; // this array holds the args
-	status = napi_get_cb_info(env, info, &argc, argv, NULL, NULL);
+	assert(napi_ok == napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr));
 
 // or
 	napi_value this; // this holds the `this` value of the function
 	void * data; // this is the implicit void * data attached to the function (if any)
-	status = napi_get_cb_info(env, info, &argc, argv, &this, &data);
+	assert(napi_ok == napi_get_cb_info(env, info, &argc, argv, &this, &data));
 ``` 
 
 ### Why use N-API?
