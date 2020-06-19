@@ -1,4 +1,4 @@
-For test-driven development, we are using the node module [jest](https://www.npmjs.com/package/jest)
+For test-driven development, we are using the node module [jest](https://www.npmjs.com/package/jest) or see doc at [https://jestjs.io/](https://jestjs.io/)
 
 An [example](https://github.com/worldmaking/mischmasch/blob/testing/__tests__/deltas.test.js) of its usage in the mischmasch/msvr project. 
 
