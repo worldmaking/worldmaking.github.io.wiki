@@ -1,3 +1,5 @@
+https://github.com/worldmaking/templates.git
+
 testing permissions
 
 NodeJS server-client
