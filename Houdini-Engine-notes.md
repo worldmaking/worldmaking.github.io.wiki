@@ -5,3 +5,5 @@ For those new to Houdini, it's a node-based programming environment just like Ma
 ## [Engine API](https://www.sidefx.com/docs/hengine/)
 
 See node binding at [https://github.com/worldmaking/node-hapi]()
+
+An engine-created scene can be saved as a "hip" file which can be loaded into Houdini editor to test it. See [https://www.sidefx.com/docs/hengine/_h_a_p_i__fundamentals.html#HAPI_Fundamentals_SavingHIPFile]()
