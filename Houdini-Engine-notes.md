@@ -4,3 +4,4 @@ For those new to Houdini, it's a node-based programming environment just like Ma
 
 ## [Engine API](https://www.sidefx.com/docs/hengine/)
 
+See node binding at [https://github.com/worldmaking/node-hapi]()
