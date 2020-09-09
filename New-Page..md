@@ -1,1 +1,0 @@
-Hello. I can add a new page.
