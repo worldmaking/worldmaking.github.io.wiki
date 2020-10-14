@@ -1,16 +1,18 @@
 ### Branching model in Alice Lab
 
 **Master Branch**
-- Never develop on master
+- Never code on master
 - Always is release-ready (anyone can clone/download and it works)
 - only merge develop into master when the team agrees (suggest always opening a github issue to resolve this)
 
 **Develop Branch**
+- Never code on *develop*
 - Should always build & work
 - feature branches fork from here (i.e. on branch 'develop' do:
 ```shell 
 git checkout -b nameOfNewBranch
 ```
+then develop on that branch and merge *only* working changes into the *develop branch*
 
 **Feature Branches**
 - try to limit scope to smaller change(s)
