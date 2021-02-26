@@ -309,6 +309,16 @@ https://github.com/nodejs/node-addon-api/blob/main/doc/value.md
 
 ### Memory lifetime
 
+Normally, Napi values live for as long as the native method call
+To limit to a shorter scope (e.g. efficient for loop):
+```c++
+for (int i = 0; i < LOOP_MAX; i++) {
+  Napi::HandleScope scope(info.Env());
+  Napi::Value newValue = // whatever. This newValue dies at the end of this loop iteration.
+};
+```
+
+https://github.com/nodejs/node-addon-api/blob/main/doc/object_lifetime_management.md
 
 Create a reference-counted wrapper to prevent a value from garbage collection
 https://github.com/nodejs/node-addon-api/blob/main/doc/reference.md
@@ -318,8 +328,6 @@ ref = Napi::Reference::Reference(env, value)
 ref.Env(), ref.IsEmpty(), ref.Value(), 
 ref.Ref() / ref.Unref() // incr/decr
 ```
-
-
 
 ### Docs
 
