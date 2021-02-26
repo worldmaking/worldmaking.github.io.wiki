@@ -234,7 +234,7 @@ https://github.com/nodejs/node-addon-api/blob/HEAD/doc/error_handling.md
 
 The exception will bubble up as a C++ exception of type `Napi::Error`, until it is either caught while still in C++, or else automatically propagated as a JavaScript exception when returning to JavaScript. Catch in C++ like this:
 
-```
+```c++
 try {
     result = jsFunctionThatThrows({ arg1, arg2 });
 } catch (const Error& e) {
@@ -246,7 +246,7 @@ try {
 
 `Napi::Error::New(env, "Example exception").ThrowAsJavaScriptException();`
 
-```
+```c++
 Napi::Value result = jsFunctionThatThrows({ arg1, arg2 });
 if (env.IsExceptionPending()) {
     Error e = env.GetAndClearPendingException();
@@ -256,7 +256,7 @@ if (env.IsExceptionPending()) {
 
 ### Basic Types
 
-```
+```c++
 Napi::Env env;
 env.Null(), env.Undefined(), env.Global()
 env.RunScript(std::string||char *||Napi::String)
@@ -266,7 +266,7 @@ Do not store data in C++ global (static) space, since a module may be loaded int
 
 Option 1: Associate a C++ data item with the current instance of the addon:
 
-```
+```c++
 template <typename T> using Finalizer = void (*)(Env, T*);
 template <typename T, Finalizer<T> fini = Env::DefaultFini<T>>
 env.SetInstanceData(T* data);
@@ -275,7 +275,7 @@ T* data = env.GetInstanceData();
 
 Option 2: Use the `Napi::Addon<T>` method: https://github.com/nodejs/node-addon-api/blob/main/doc/addon.md:
 
-```
+```c++
 class Module : public Napi::Addon<Module> {
 public:
 	Napi::Value example(const Napi::CallbackInfo& info) {
@@ -285,12 +285,41 @@ public:
 		// See https://github.com/nodejs/node-addon-api/blob/main/doc/class_property_descriptor.md
 		DefineAddon(exports, {
 			InstanceMethod("index", &Module::example),
-			// We can also attach plain objects to `exports`
+			// InstanceValue, InstanceAccessor etc.
 		});
 	}
 };
 NODE_API_ADDON(Module)
 ```
+
+### CallbackInfo (i.e. arguments to a native method)
+
+```c++
+Napi::Value mymethod(const Napi::CallbackInfo& info) { ... }
+
+info.Env(), info.Length(), info[0] etc., 
+info.This() // whatever the JS `this` points to
+info.Data() / info.SetData(void*)
+```
+
+### Napi::Value
+
+Represents a JS value, base class of Napi::Number, Boolean, String, etc.
+https://github.com/nodejs/node-addon-api/blob/main/doc/value.md
+
+### Memory lifetime
+
+
+Create a reference-counted wrapper to prevent a value from garbage collection
+https://github.com/nodejs/node-addon-api/blob/main/doc/reference.md
+
+```c++
+ref = Napi::Reference::Reference(env, value)
+ref.Env(), ref.IsEmpty(), ref.Value(), 
+ref.Ref() / ref.Unref() // incr/decr
+```
+
+
 
 ### Docs
 
