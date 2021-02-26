@@ -209,17 +209,94 @@ If you want to use the C++ wrapper of `napi`:
 - install it: `npm install --save-dev node-addon-api`
 - add to binding.gyp: 
 	- `'include_dirs': [ "<!@(node -p \"require('node-addon-api').include\")" ],`
-	- `'dependencies': ["<!(node -p \"require('node-addon-api').gyp\")" ],`
-	- `'defines': [ 'NAPI_DISABLE_CPP_EXCEPTIONS' ]`
+	- additional requirements per https://github.com/nodejs/node-addon-api/blob/HEAD/doc/setup.md -- in particular **choose whether to support C++ exceptions**
+
 - The C++ file looks like this instead:
 
 ```c++
 #include <napi.h>
 
 Napi::Object InitAll(Napi::Env env, Napi::Object exports) {
+
   return exports;
 }
 ```
+
+### Error handling
+
+Two options, defined per the gyp configuration: C++ exceptions, or error state flag.
+
+https://github.com/nodejs/node-addon-api/blob/HEAD/doc/error_handling.md
+
+#### With C++ exceptions
+
+`throw Napi::Error::New(env, "Example exception");`
+
+The exception will bubble up as a C++ exception of type `Napi::Error`, until it is either caught while still in C++, or else automatically propagated as a JavaScript exception when returning to JavaScript. Catch in C++ like this:
+
+```
+try {
+    result = jsFunctionThatThrows({ arg1, arg2 });
+} catch (const Error& e) {
+    cerr << "Caught JavaScript exception: " + e.what();
+}
+```
+
+#### Without C++ exceptions
+
+`Napi::Error::New(env, "Example exception").ThrowAsJavaScriptException();`
+
+```
+Napi::Value result = jsFunctionThatThrows({ arg1, arg2 });
+if (env.IsExceptionPending()) {
+    Error e = env.GetAndClearPendingException();
+    return e.Value();
+}
+```
+
+### Basic Types
+
+```
+Napi::Env env;
+env.Null(), env.Undefined(), env.Global()
+env.RunScript(std::string||char *||Napi::String)
+```
+
+Do not store data in C++ global (static) space, since a module may be loaded into more than one running environment/thread. 
+
+Option 1: Associate a C++ data item with the current instance of the addon:
+
+```
+template <typename T> using Finalizer = void (*)(Env, T*);
+template <typename T, Finalizer<T> fini = Env::DefaultFini<T>>
+env.SetInstanceData(T* data);
+T* data = env.GetInstanceData();
+```
+
+Option 2: Use the `Napi::Addon<T>` method: https://github.com/nodejs/node-addon-api/blob/main/doc/addon.md:
+
+```
+class Module : public Napi::Addon<Module> {
+public:
+	Napi::Value example(const Napi::CallbackInfo& info) {
+		return Napi::Number::New(info.Env(), 1);
+	}
+	Module(Napi::Env env, Napi::Object exports) {
+		// See https://github.com/nodejs/node-addon-api/blob/main/doc/class_property_descriptor.md
+		DefineAddon(exports, {
+			InstanceMethod("index", &Module::example),
+			// We can also attach plain objects to `exports`
+		});
+	}
+};
+NODE_API_ADDON(Module)
+```
+
+### Docs
+
+[API](https://github.com/nodejs/node-addon-api#api)
+
+[Resources](https://nodejs.github.io/node-addon-examples/)
 
 [Introductory slides here](https://www.slideshare.net/Codemotion/nodejs-native-addons-from-zero-to-hero-nicola-del-gobbo-codemotion-rome-2018)
 
