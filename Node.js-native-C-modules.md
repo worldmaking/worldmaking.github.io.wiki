@@ -307,6 +307,11 @@ info.Data() / info.SetData(void*)
 Represents a JS value, base class of Napi::Number, Boolean, String, etc.
 https://github.com/nodejs/node-addon-api/blob/main/doc/value.md
 
+### ObjectWrap
+
+Defines a class whose instances behave like a JS object, but which has a C++ object backing with members and methods.
+https://github.com/nodejs/node-addon-api/blob/main/doc/object_wrap.md
+
 ### Memory lifetime
 
 Normally, Napi values live for as long as the native method call
