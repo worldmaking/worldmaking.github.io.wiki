@@ -302,6 +302,17 @@ info.This() // whatever the JS `this` points to
 info.Data() / info.SetData(void*)
 ```
 
+```c++
+if (info.Length() >= 1 && info[0].IsObject()) {
+   Napi::Object obj = info[0].As<Napi::Object>();
+}
+
+// or, coerced:
+if (info.Length() >= 1) {
+   Napi::Object obj = info[0].ToObject>();
+}
+```
+
 ### Napi::Value
 
 Represents a JS value, base class of Napi::Number, Boolean, String, etc.
