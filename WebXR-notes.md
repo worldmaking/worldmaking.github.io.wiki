@@ -3,7 +3,7 @@ Replaces [WebVR]
 "The WebXR device API is for accessing virtual reality (VR) and augmented reality (AR) devices, including sensors and head-mounted displays on the Web"
 
 Current support: https://caniuse.com/?search=webxr
-- Many browsers require extra flags to enable it
+- Some browsers require extra flags to enable it
 - It's a very large API and most browsers have only partial support yet
 - Chrome, Edge, Safari, Chrome-Android, Samsung-Internet
 - Firefox currently supports a "polyfill" of webxr that runs on webvr
@@ -24,6 +24,7 @@ Cons
 - Similarly limited usage of local memory storage (use server instead)
 - More limited access to peripherals etc., including file system
 - Performance likely slightly less than a desktop app
+- Limited to secure site hosting (codepen doesn't work, github-pages does work)
 - At the mercy of browser/device support (vs. at mercy of OS and app store...)
 
 ## How
@@ -37,6 +38,9 @@ It uses OpenXR to talk to hardware, which means it (in theory) works with Oculus
 - Samples: https://immersive-web.github.io/webxr-samples/
 - https://github.com/immersive-web/webxr
 - state of webxr support: https://docs.google.com/document/d/1R8Bz0_vK9YmY5-ZhsbLtZ9-DDJpTOgNeibFD4SdUnbw/edit
+
+## If you don't have a headset
+- There's an [emulator](https://blog.mozvr.com/webxr-emulator-extension/)
 
 To enable in Chrome, go to chrome://flags, search "XR", enable everything EXCEPT disable XR sandboxing (as this breaks Vive/Oculus usage for some reason)
 
