@@ -33,6 +33,7 @@ It uses WebGL to do rendering on the GPU. Many higher-level libraries on WebGL e
 
 It uses OpenXR to talk to hardware, which means it (in theory) works with Oculus, WindowsMR, Hololens, SteamVR, etc.
 
+
 ## Resources
 - API: https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API
 - Samples: https://immersive-web.github.io/webxr-samples/
@@ -44,4 +45,12 @@ It uses OpenXR to talk to hardware, which means it (in theory) works with Oculus
 
 To enable in Chrome, go to chrome://flags, search "XR", enable everything EXCEPT disable XR sandboxing (as this breaks Vive/Oculus usage for some reason)
 
-Q: how to enable 'stay in vr' mode like we had in webvr, so that page links/self-reloads happen without having to click 'enter vr' and give permissions. 
+Q: how to enable 'stay in vr' mode like we had in webvr, so that page links/self-reloads happen without having to click 'enter vr' and give permissions.
+
+## Basic requirement:
+
+- Site must be secure hosting (HTTPS) -- github pages is OK here
+- iframe must have allow="vr" enabled (Three.js seems to deal with this for us)
+
+
+ 
