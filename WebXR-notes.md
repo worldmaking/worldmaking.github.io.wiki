@@ -47,10 +47,11 @@ To enable in Chrome, go to chrome://flags, search "XR", enable everything EXCEPT
 
 Q: how to enable 'stay in vr' mode like we had in webvr, so that page links/self-reloads happen without having to click 'enter vr' and give permissions.
 
-## Basic requirement:
+## Current challenges
 
 - Site must be secure hosting (HTTPS) -- github pages is OK here
 - iframe must have allow="vr" enabled (Three.js seems to deal with this for us)
+- WebXR API is still in flux and not fully implemented/supported over various combinations of OS, browser, hardware, etc.
 
 
  
