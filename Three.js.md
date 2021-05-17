@@ -98,3 +98,23 @@ window.addEventListener('resize', function() {
 	camera.updateProjectionMatrix();
 });
 ```
+
+-----------
+
+## Live Coding Three.js? In VR?
+
+- Written by Three.js author https://mrdoob.com/projects/htmleditor/
+- Ditto https://threejs.org/editor/
+
+- Built on React https://github.com/ekatzenstein/three.js-live
+- Built on Coffee etc. https://livecodelab.net
+- Built on Clojure script https://github.com/cassiel/threejs-figwheel-main 
+
+### no text input in VR
+
+From within VR, a code-oriented interface is almost unworkable. Some kind of visual interface would make more sense: editing in terms of structural components, intentions, relations, flows etc. rather than JS directly. In concept this is certainly feasible: A-Frame does the very same thing, using a DOM interface to generate Three.js code. 
+
+Perhaps in a form that can still be code-edited from desktop experiences. That means a projectional editor. (https://www.martinfowler.com/bliki/ProjectionalEditing.html, https://en.wikipedia.org/wiki/Structure_editor). 
+
+
+
