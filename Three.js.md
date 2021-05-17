@@ -99,6 +99,29 @@ window.addEventListener('resize', function() {
 });
 ```
 
+## Ontology
+
+- Events: the main animate() loop (requestAnimationFrame), any other standard web events (mouse/keyboard/network/etc.)
+- Renderer (webglrenderer): set canvas size, attach to DOM. Mostly static settings for rendering options.
+- Camera. A few kinds (perspective, ortho, cubemap, stereo, etc.). For VR will always be using perspective.
+  - There could be many cameras, but only one is used to render per frame
+  - Camera is also an Object3D
+- Scene graph of objects, in a tree hierarchy rooted at Scene. 
+  - Object3D base class 
+  - Has a pose (position/orientation/scale), children, parent, visible, etc. properties
+  - can be an empty container (but better to use Group for that), 
+  - There could be many scenes, but only one is used to render per frame
+  - .layers: like tags. an object is only rendered if it has a layer tag in common with the camera. also used to filter raycasting.
+- Mesh is an Object3D with a Geometry and a Material (shader + textures)
+
+- Static objects should set object.matrixAutoUpdate  = false;
+- For procedural geometries: BufferGeometries use typed arrays -- more flexible, faster, but less friendly. 
+- For many objects, use InstancedBuffer etc.
+- For dynamic textures, keep setting texture.needsUpdate = true;
+- For postprocessing, see https://threejs.org/docs/index.html#manual/en/introduction/How-to-use-post-processing
+
+- Also: animation, raycasting, physics, positional audio, 
+
 -----------
 
 ## Live Coding Three.js? In VR?
@@ -124,8 +147,7 @@ window.addEventListener('resize', function() {
 
 ### Memory & cleanup
 
-- cleanup after removing items is delicate: https://stackoverflow.com/questions/30359830/how-do-i-clear-three-js-scene, https://github.com/mrdoob/three.js/issues/5175, but see this demo:
-- memory test demo: https://threejs.org/examples/#webgl_test_memory
+- See these docs: https://threejs.org/docs/index.html#manual/en/introduction/How-to-dispose-of-objects
 
 ### no text input in VR
 
