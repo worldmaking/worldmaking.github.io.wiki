@@ -106,9 +106,16 @@ window.addEventListener('resize', function() {
 - Basic live code editor written by Three.js author https://mrdoob.com/projects/htmleditor/
   - Source: https://github.com/mrdoob/htmleditor
   - Essentially a document-level reloader: entire HTML doc is edited in text overlay and reloaded into iframe below it on each (successful) edit
+
 - A more visual editor also by Three.js https://threejs.org/editor/
   - Source: https://github.com/mrdoob/three.js/tree/master/editor
-  - More of a scene-graph, unity-like interface. Scene tree at top. Each node has inspector for object, material, geometry, and possible script components. Scene script acts as the main game script. ```this``` used to access the object (e.g. the Scene in the Scene's script), and get component by name. 
+  - More of a scene-graph, unity-like interface. 
+  - Top of tree has Camera, Scene (Renderer is in a settings page)
+  - Each node has inspector for object, material, geometry, and possible script components. ```this``` used to access the object (e.g. the Scene in the Scene's script),
+  - an ```update(event)``` routine allows per-frame actions, ```pointermove(event)```, probably other callbacks. 
+  - Scene script acts as the main game script in most of the exmaples.
+  - ```scene.getObjectByName( 'Brick' )``` to find other objects.
+  - Materials can be standard three.js materials or custom shaders (with GLSL code editors for interface / vertex shader / fragment shader)
 
 
 - Built on React https://github.com/ekatzenstein/three.js-live
