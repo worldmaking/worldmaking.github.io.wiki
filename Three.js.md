@@ -103,8 +103,10 @@ window.addEventListener('resize', function() {
 
 ## Live Coding Three.js? In VR?
 
-- Written by Three.js author https://mrdoob.com/projects/htmleditor/
-- Ditto https://threejs.org/editor/
+- Basic live code editor written by Three.js author https://mrdoob.com/projects/htmleditor/
+- A more visual editor also by Three.js https://threejs.org/editor/
+  - Source: https://github.com/mrdoob/three.js/tree/master/editor
+
 
 - Built on React https://github.com/ekatzenstein/three.js-live
 - Built on Coffee etc. https://livecodelab.net
