@@ -104,13 +104,21 @@ window.addEventListener('resize', function() {
 ## Live Coding Three.js? In VR?
 
 - Basic live code editor written by Three.js author https://mrdoob.com/projects/htmleditor/
+  - Source: https://github.com/mrdoob/htmleditor
+  - Essentially a document-level reloader: entire HTML doc is edited in text overlay and reloaded into iframe below it on each (successful) edit
 - A more visual editor also by Three.js https://threejs.org/editor/
   - Source: https://github.com/mrdoob/three.js/tree/master/editor
+  - More of a scene-graph, unity-like interface. Scene tree at top. Each node has inspector for object, material, geometry, and possible script components. Scene script acts as the main game script. ```this``` used to access the object (e.g. the Scene in the Scene's script), and get component by name. 
 
 
 - Built on React https://github.com/ekatzenstein/three.js-live
 - Built on Coffee etc. https://livecodelab.net
 - Built on Clojure script https://github.com/cassiel/threejs-figwheel-main 
+
+### Memory & cleanup
+
+- cleanup after removing items is delicate: https://stackoverflow.com/questions/30359830/how-do-i-clear-three-js-scene, https://github.com/mrdoob/three.js/issues/5175, but see this demo:
+- memory test demo: https://threejs.org/examples/#webgl_test_memory
 
 ### no text input in VR
 
