@@ -140,6 +140,8 @@ window.addEventListener('resize', function() {
   - ```scene.getObjectByName( 'Brick' )``` to find other objects.
   - Materials can be standard three.js materials or custom shaders (with GLSL code editors for interface / vertex shader / fragment shader)
 
+- A similar approach, more fleshed out, by Mozilla Hubs https://hubs.mozilla.com/spoke
+  - Includes asset import from google poly etc.
 
 - Built on React https://github.com/ekatzenstein/three.js-live
 - Built on Coffee etc. https://livecodelab.net
