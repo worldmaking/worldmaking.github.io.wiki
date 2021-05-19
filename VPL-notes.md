@@ -8,17 +8,23 @@ Nodes have inputs and outputs (AKA inlets and outlets, or in/out ports). Ports c
 
 Strongly-typed ports can help assist users in limiting connections or suggestions for nodes to connect to. 
 
-See note below about hot/cold inlets. 
+See notes below about execution order and hot/cold inlets. 
 
 Inlets could also limit or conform incoming data, e.g. limiting to certain ranges. Inlets might also have default values if the node will be invoked but no data has yet been received.
 
-In asynchronous contexts, there may be a specific order in which outlets 'fire'. In synchronous contexts, they are understood as 'firing' all at once.
+Inputs could also be considered as "properties" of an operation, particularly if the operation is more of a persistent stateful nature. See attributes below.
 
 ## Synchronous vs. asynchronous
 
-In a sync context, all nodes output at the same moment, usually at some regular interval. In async, nodes may output at different rates and more or less sporadic intervals. E.g. in Max audio & gen cables are sync, everything else is async.
+In asynchronous contexts, there may be a specific order in which outlets 'fire'. 
+
+In a sync context, all nodes conceptually output at the same moment (though there may be a procedural order derived by dataflow), usually at some regular interval. In async, nodes may output at different rates and more or less sporadic intervals. E.g. in Max audio & gen cables are sync, everything else is async.
 
 Joins in sync need to be interpreted in a certain way. In Max, audio joins implicitly sum their values.
+
+## Feedback connections
+
+Generally need special handling to avoid infinite loops. E.g. placing a 'delay' item in the feedback loop, or only connecting to "cold" inlets.
 
 ## Definition vs. use (e.g. class vs. instance)
 
@@ -35,13 +41,15 @@ A stateful node is like a living cell: it carries some internal data between inv
 
 Impure if a node's operation has side effects; i.e. whether its invocation also changes state somewhere other than their immediate outputs. Stateful nodes are impure simce they carry internal state. 
 
-## Exec vs. Data (see Unreal Blueprints for example)
+Advantage of pure inputs is that they can be computed on demand. 
+
+## Order of operation/scheduling/Exec vs. Data (see Unreal Blueprints for example)
 
 Exec connections determine the order of operation. An exec output can connect to only one exec input, which defines the next operation to take place, but several exec cables may connect to the same exec input (i.e. a control flow join). Control flow nodes may have multiple exec outputs, e.g. for the true/false paths of an if block. 
 
 In many VPLs, exec is not explicit, but derived from the data flow; sometimes using the concept of 'hot' and 'cold' inlets (data received on a hot inlet will trigger the operation; data on a cold inlet will cache until the next invocation). Special objects can be used to make control-flow order explicit (e.g. trigger object in Max).
 
-Exec rules are needed for any operations with side effects (including stateful ops). Exec can be implict for pure, stateless operations.  
+Exec rules are needed for any operations with side effects (including stateful ops). Exec can be implicit for pure stateless operations.  
 
 Related concept:
 
