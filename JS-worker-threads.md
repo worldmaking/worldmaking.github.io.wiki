@@ -12,11 +12,12 @@ Why threads?
 
 const { Worker } = require('worker_threads')
 
-const worker = new Worker('./myworker.js', { name: "Graham" });
+const worker = new Worker('./myworker.js', { workerData: "any simple JS data here" });
 worker.on('message', msg => console.log(msg));
-worker.on('error', err => console.error(msg));
+worker.on('error', err => console.error(err));
 worker.on('exit', code => {
 	if (code !== 0) console.error(`Worker stopped with exit code ${code}`)
+	else console.log("worker done")
 });
 ```
 
@@ -24,5 +25,16 @@ And myworker.js:
 
 ```javascript
 const { workerData, parentPort } = require('worker_threads')
-parentPort.postMessage({ msg: "hello "+workerData.name })
+
+console.log("hello from worker", workerData)
+parentPort.postMessage({ msg: "hello "+workerData })
+parentPort.on("message", msg => console.log(msg))
 ```
+
+Alternatively, rather than running a file you can run code directly using `new Worker(code, { eval: true, workerData:... })`
+
+## Sharing data between threads
+
+Normally, the `workerData` is *copied* when a thread starts. It can contain any JSON valid data, and also even recursive structures and binary arrays, but they will be copied.
+
+If you want to share binary data (only binary data) you can use `SharedArrayBuffer`. 
