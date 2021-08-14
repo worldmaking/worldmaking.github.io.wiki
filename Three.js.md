@@ -127,6 +127,8 @@ To generate particle sprite textures, can load from images of course, but can al
 
 Possibly also consider using instancedBufferGeometry with a quad? E.g. https://tympanus.net/codrops/2019/01/17/interactive-particles-with-three-js/
 
+Codepen demo: https://codepen.io/grrrwaaa/pen/gOWyPNY 
+
 ## Ontology
 
 - Events: the main animate() loop (requestAnimationFrame), any other standard web events (mouse/keyboard/network/etc.)
