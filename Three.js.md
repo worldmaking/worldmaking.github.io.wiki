@@ -99,6 +99,34 @@ window.addEventListener('resize', function() {
 });
 ```
 
+## Point clouds
+
+
+`new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial())`
+
+https://threejs.org/docs/?q=point#api/en/objects/Points
+- Optionally, set index attribute for indexed buffer geometry
+- supports raycast intersections
+- has some kind of morph target capability
+- draw subranges: `geometry.setDrawRange(start, count)` and `attributes.setUsage( THREE.DynamicDrawUsage ) )`
+- optionally, add groups. Each group can be a different drawRange, and have a different material
+
+https://threejs.org/docs/?q=point#api/en/materials/PointsMaterial
+- colour / map / alphaMap for setting colour/texture (color all points at once, or use vertexColors: true for per-vertex `color` attribute)
+- size / sizeAtten (bool) for size-by-distance (all points at once)
+- may also want to set blending: THREE.AdditiveBlending, depthTest: false, transparent: true
+- For anything fancier, will need a custom RawShaderMaterial 
+
+Examples
+- https://github.com/mrdoob/three.js/blob/master/examples/webgl_interactive_raycasting_points.html -- raycasting points
+- https://github.com/mrdoob/three.js/blob/master/examples/webgl_points_dynamic.html -- cloud from OBJ, and also modifying geometry
+- https://github.com/mrdoob/three.js/blob/master/examples/webgl_buffergeometry_points_interleaved.html -- using interleaved arraybuffer to store e.g. 32-bit position and 8-bit colour in a single 128-bit struct-per-particle 
+- https://github.com/mrdoob/three.js/blob/master/examples/webgl_buffergeometry_drawrange.html -- varying the drawRange of the buffer
+
+To generate particle sprite textures, can load from images of course, but can also generate via HTML5 Canvas and new THREE.CanvasTexture(), or from raw data using new THREE.DataTexture(). 
+
+Possibly also consider using instancedBufferGeometry with a quad? E.g. https://tympanus.net/codrops/2019/01/17/interactive-particles-with-three-js/
+
 ## Ontology
 
 - Events: the main animate() loop (requestAnimationFrame), any other standard web events (mouse/keyboard/network/etc.)
