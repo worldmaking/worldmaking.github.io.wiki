@@ -7,7 +7,9 @@ Current support: https://caniuse.com/?search=webxr
 - It's a very large API and most browsers have only partial support yet
 - Chrome, Edge, Safari, Chrome-Android, Samsung-Internet
 - Firefox currently supports a "polyfill" of webxr that runs on webvr
-- Device support has been mixed, e.g. Vive has been problematic for more than a year
+- Device support has been mixed, e.g. Vive has been problematic for more than a year, but is now working again
+- **Requires HTTPS**
+- Doesn't work inside Codepen unfortunately, due to missing flags on the iframe
 
 Pros
 - It's not a closed system owned by a single company
