@@ -3,7 +3,7 @@
 
 [MDN tutorial here](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial)
 
-```
+```javascript
 // getting elements
 let element = document.getElementById('name');
 
