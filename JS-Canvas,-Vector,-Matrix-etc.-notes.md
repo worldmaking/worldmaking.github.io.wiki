@@ -27,6 +27,14 @@ function update() {
 	//...
 	window.requestAnimationFrame(update);
 }
+
+// resize to fit window:
+window.addEventListener("resize", resize);
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
 ```
 
 ## For vectors, matrices, quanterions
