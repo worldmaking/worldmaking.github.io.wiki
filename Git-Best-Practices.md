@@ -1,9 +1,9 @@
 ### Branching model in Alice Lab
 
-**Master Branch**
-- Never code on master
+**Main Branch**
+- Never code on main
 - Always is release-ready (anyone can clone/download and it works)
-- only merge develop into master when the team agrees (suggest always opening a github issue to resolve this)
+- only merge develop into main when the team agrees (suggest always opening a github issue to resolve this)
 
 **Develop Branch**
 - Never code on *develop*
@@ -18,7 +18,7 @@ then develop on that branch and merge *only* working changes into the *develop b
 - try to limit scope to smaller change(s)
 To create one:
 ```shell
-# always create feature branch from the develop branch (never from master)
+# always create feature branch from the develop branch (never from main)
 # so on branch 'develop'
 git checkout -b nameOfNewBranch
 # now set github.com to track this branch (so others can access it too)
