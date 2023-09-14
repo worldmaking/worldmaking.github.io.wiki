@@ -10,25 +10,65 @@ let element = document.getElementById('name');
 // adding elements
 canvas = document.createElement("canvas");
 canvas.width = 100;
+canvas.height = 100;
 canvas.style.cursor = 'crosshair';
-element.appendChild(canvas);
+element.appendChild(canvas);  // e.g. body.appendChild(canvas);
+```
 
+```javascript
 // add a click handler:
 element.addEventListener('click', function() {...}, false);
-// for example:
+// add mouse handler:
 canvas.addEventListener('pointermove', function(event) {
 	let x = e.clientX;
 	let y = e.clientY;
 	// store or do something with x, y...
 }, false);
+```
 
+```javascript
+// keep some continuous state:
+let pointer = {
+  x: 0,
+  y: 0,
+  btn: 0
+};
+canvas.onpointermove = function (event) {
+  pointer.x = event.clientX;
+  pointer.y = event.clientY;
+  pointer.btn = event.buttons;
+};
+```
+
+```javascript
+// get time in seconds
+let t1 = performance.now() / 1000;
+```
+
+```javascript
 // call a function repeatedly (for animation):
 function update() {
 	//...
 	window.requestAnimationFrame(update);
 }
+update();
+```
 
-// resize to fit window:
+```javascript
+// delay a function call:
+setTimeOut(function() {
+   console.log("hello");
+}, 1000); // 1000ms later
+
+// repeat a function call:
+setInterval(function() {
+   console.log("hello");
+}, 1000); // 1000ms later
+```
+
+```javascript
+// resize canvas to fill window:
+// probably also want CSS `* { margin: 0px }` as well to make all elements have no margin around them
 window.addEventListener("resize", resize);
 function resize() {
   canvas.width = window.innerWidth;
