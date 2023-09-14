@@ -119,6 +119,14 @@ function resize() {
 resize();
 ```
 
+```javascript
+window.addEventListener("keydown", function(e) {
+  if (e.key == "w") {
+    // do stuff
+  }
+})
+```
+
 ## For vectors, matrices, quanterions
 
 [glMatrix](http://glmatrix.net) is one of the most widely-used. You can embed this in a web page from `https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.7.1/gl-matrix-min.js`. 
