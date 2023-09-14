@@ -16,6 +16,48 @@ element.appendChild(canvas);  // e.g. body.appendChild(canvas);
 ```
 
 ```javascript
+// everything canvas needs a context
+// 2D context like this:
+const ctx = canvas.getContext("2d");
+// 3D context like this:
+const gl = canvas.getContext("webgl2");
+
+// set fill color:
+ctx.fillStyle = "rgb(200, 0, 0)"; // r, g, b in 0..255 range
+ctx.fillStyle = "rgba(0, 0, 200, 0.5)"; // alpha (opacity) in 0..1 range
+ctx.fillStyle = "orange"; // CSS has lots of built-in names available
+ctx.fillStyle = "#FFA500"; // old-school hexadecimal triplet
+// set line style
+ctx.strokeStyle = "rgba(255, 0, 0, 0.5)";
+ctx.lineWidth = 1.;
+
+// basic shapes:
+ctx.fillRect(10, 10, 50, 50); // x, y, width, height
+
+ctx.strokeRect()
+
+// general shapes/lines:
+ctx.beginPath(); // Start a new path
+ctx.moveTo(x, y);
+ctx.lineTo(x1, y1);
+ctx.stroke(); // Render the path
+// ctx.fill() // fill the path with current ctx.fillStyle
+
+// curves
+ctx.beginPath();
+ctx.arc(cx, cy, radius, startAngle, endAngle, counterclockwise);
+ctx.stroke();
+
+// text
+ctx.font = "20px Times New Roman";
+ctx.fillText("Sample String", 5, 30);
+
+// clear canvas
+ctx.fillStyle = "white";
+ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+```
+
+```javascript
 // add a click handler:
 element.addEventListener('click', function() {...}, false);
 // add mouse handler:
